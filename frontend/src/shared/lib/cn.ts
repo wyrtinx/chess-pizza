@@ -4,6 +4,9 @@ import { extendTailwindMerge } from 'tailwind-merge';
 // Custom @theme keys from app/styles/index.css that tailwind-merge cannot guess
 const twMerge = extendTailwindMerge({
   extend: {
+    classGroups: {
+      'bg-image': ['bg-stripes'],
+    },
     theme: {
       font: ['body', 'heading'],
       text: [
