@@ -31,6 +31,17 @@
   --default-font-family: var(--font-body);
 
   --animate-spinner: spin 900ms linear infinite;
+  --animate-skeleton: skeleton 1.2s ease-in-out infinite;
+
+  @keyframes skeleton {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
 }
 
 @theme inline {
