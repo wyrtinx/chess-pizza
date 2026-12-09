@@ -14,6 +14,8 @@ const meta = preview.meta({
 });
 
 export const Default = meta.story({
+  // A centred layout shrinks the wrapper to its content, so the horizontal line had no width
+  parameters: { layout: 'padded' },
   decorators: [
     (Story) => (
       <div className="flex h-touch items-center">
