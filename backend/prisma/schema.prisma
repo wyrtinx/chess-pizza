@@ -1,0 +1,265 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  runtime                = "bun"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ProductCategory {
+  PIZZA
+  DRINK
+  DESSERT
+
+  @@map("product_category")
+}
+
+model Product {
+  id           String          @id @default(uuid(7)) @db.Uuid
+  name         Json
+  description  Json?
+  category     ProductCategory
+  basePrice    Int             @map("base_price")
+  weightGrams  Int?            @map("weight_grams")
+  volumeMl     Int?            @map("volume_ml")
+  isVegetarian Boolean         @default(false) @map("is_vegetarian")
+  spicyLevel   Int             @default(0) @map("spicy_level") @db.SmallInt
+  isVisible    Boolean         @default(true) @map("is_visible")
+  imageKey     String?         @map("image_key")
+  sortOrder    Int             @default(0) @map("sort_order")
+  deletedAt    DateTime?       @map("deleted_at") @db.Timestamptz(3)
+  createdAt    DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime        @updatedAt @map("updated_at") @db.Timestamptz(3)
+  orderItems   OrderItem[]
+
+  @@index([category])
+  @@index([isVisible, deletedAt])
+  @@map("products")
+}
+
+model Topping {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  code      String   @unique
+  name      Json
+  price     Int
+  sortOrder Int      @default(0) @map("sort_order")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("toppings")
+}
+
+model Pizzeria {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  address   Json
+  isActive  Boolean  @default(true) @map("is_active")
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  orders    Order[]
+
+  @@map("pizzerias")
+}
+
+enum Role {
+  USER
+  ADMIN
+
+  @@map("role")
+}
+
+enum Locale {
+  uk
+  en
+
+  @@map("locale")
+}
+
+enum CodePurpose {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+
+  @@map("code_purpose")
+}
+
+model User {
+  id                String        @id @default(uuid(7)) @db.Uuid
+  email             String        @unique
+  passwordHash      String        @map("password_hash")
+  name              String
+  phone             String?
+  address           String?
+  role              Role          @default(USER)
+  locale            Locale
+  emailVerifiedAt   DateTime?     @map("email_verified_at") @db.Timestamptz(3)
+  termsAcceptedAt   DateTime      @map("terms_accepted_at") @db.Timestamptz(3)
+  bonusBalance      Int           @default(0) @map("bonus_balance")
+  passwordChangedAt DateTime?     @map("password_changed_at") @db.Timestamptz(3)
+  createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  sessions          AuthSession[]
+  oneTimeCodes      OneTimeCode[]
+  orders            Order[]
+
+  @@map("users")
+}
+
+model AuthSession {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  familyId  String    @map("family_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  rotatedAt DateTime? @map("rotated_at") @db.Timestamptz(3)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(3)
+  userAgent String?   @map("user_agent")
+  ip        String?
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([familyId])
+  @@index([userId])
+  @@map("auth_sessions")
+}
+
+model OneTimeCode {
+  id         String      @id @default(uuid(7)) @db.Uuid
+  userId     String      @map("user_id") @db.Uuid
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purpose    CodePurpose
+  codeHash   String      @map("code_hash")
+  expiresAt  DateTime    @map("expires_at") @db.Timestamptz(3)
+  attempts   Int         @default(0)
+  lastSentAt DateTime    @map("last_sent_at") @db.Timestamptz(3)
+  consumedAt DateTime?   @map("consumed_at") @db.Timestamptz(3)
+  createdAt  DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([userId, purpose])
+  @@map("one_time_codes")
+}
+
+enum PizzaSize {
+  CM25
+  CM30
+  CM35
+
+  @@map("pizza_size")
+}
+
+enum Dough {
+  TRADITIONAL
+  THIN
+
+  @@map("dough")
+}
+
+enum Fulfillment {
+  DELIVERY
+  PICKUP
+
+  @@map("fulfillment")
+}
+
+enum PaymentMethod {
+  ON_RECEIPT
+
+  @@map("payment_method")
+}
+
+enum OrderStatus {
+  ACCEPTED
+  BAKING
+  ON_THE_WAY
+  DELIVERED
+  CANCELLED
+
+  @@map("order_status")
+}
+
+model Order {
+  id                 String           @id @default(uuid(7)) @db.Uuid
+  number             Int              @unique @default(autoincrement())
+  userId             String?          @map("user_id") @db.Uuid
+  user               User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+  placedAsGuest      Boolean          @map("placed_as_guest")
+  status             OrderStatus      @default(ACCEPTED)
+  fulfillment        Fulfillment
+  pizzeriaId         String?          @map("pizzeria_id") @db.Uuid
+  pizzeria           Pizzeria?        @relation(fields: [pizzeriaId], references: [id])
+  address            String?
+  courierComment     String?          @map("courier_comment")
+  scheduledFor       DateTime?        @map("scheduled_for") @db.Timestamptz(3)
+  contactName        String           @map("contact_name")
+  contactPhone       String           @map("contact_phone")
+  paymentMethod      PaymentMethod    @map("payment_method")
+  locale             Locale
+  itemsSubtotal      Int              @map("items_subtotal")
+  pickupDiscount     Int              @map("pickup_discount")
+  firstOrderDiscount Int              @default(0) @map("first_order_discount")
+  bonusSpent         Int              @default(0) @map("bonus_spent")
+  deliveryFee        Int              @map("delivery_fee")
+  total              Int
+  bonusAccrued       Int?             @map("bonus_accrued")
+  acceptedAt         DateTime         @default(now()) @map("accepted_at") @db.Timestamptz(3)
+  bakingAt           DateTime?        @map("baking_at") @db.Timestamptz(3)
+  onTheWayAt         DateTime?        @map("on_the_way_at") @db.Timestamptz(3)
+  deliveredAt        DateTime?        @map("delivered_at") @db.Timestamptz(3)
+  cancelledAt        DateTime?        @map("cancelled_at") @db.Timestamptz(3)
+  cancelledBy        Role?            @map("cancelled_by")
+  createdAt          DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+  items              OrderItem[]
+  idempotencyKeys    IdempotencyKey[]
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([status, createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String          @id @default(uuid(7)) @db.Uuid
+  orderId   String          @map("order_id") @db.Uuid
+  order     Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?         @map("product_id") @db.Uuid
+  product   Product?        @relation(fields: [productId], references: [id], onDelete: SetNull)
+  name      Json
+  category  ProductCategory
+  size      PizzaSize?
+  dough     Dough?
+  /// `[{ code, name, price }]` as at the moment of purchase.
+  toppings  Json
+  unitPrice Int             @map("unit_price")
+  quantity  Int
+  lineTotal Int             @map("line_total")
+  /// Line order in the cart, from 0.
+  position  Int
+  createdAt DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime        @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model IdempotencyKey {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  key         String
+  scope       String
+  requestHash String   @map("request_hash")
+  orderId     String   @map("order_id") @db.Uuid
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  expiresAt   DateTime @map("expires_at") @db.Timestamptz(3)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([scope, key])
+  @@map("idempotency_keys")
+}

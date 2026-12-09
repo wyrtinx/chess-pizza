@@ -1,0 +1,2014 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "description": "Перевіряє, що застосунок працює й база даних відповідає.\nВикористовується хостингом і Docker healthcheck.",
+        "operationId": "HealthController_check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponseDto"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "`INTERNAL_ERROR`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Стан сервісу",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/v1/products": {
+      "get": {
+        "description": "Усі видимі товари одним списком, без пагінації: спершу найпопулярніші.\nПошук, категорії, «Вегетаріанське» й сортування робить фронтенд.\nПриховані й видалені товари не віддаються.",
+        "operationId": "ProductsController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProductResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Вітрина",
+        "tags": [
+          "products"
+        ]
+      }
+    },
+    "/api/v1/products/{id}": {
+      "get": {
+        "description": "Прихований або видалений товар — `404`, як і неіснуючий.",
+        "operationId": "ProductsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Ідентифікатор (UUID).",
+            "schema": {
+              "format": "uuid",
+              "example": "0199a3f2-7c1e-7b7a-9f0e-2d6c5a4b3c21",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`VALIDATION_FAILED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`PRODUCT_NOT_FOUND`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Товар за ідентифікатором",
+        "tags": [
+          "products"
+        ]
+      }
+    },
+    "/api/v1/pizzerias": {
+      "get": {
+        "description": "Точки, де можна забрати замовлення. На ціну вибір піцерії не впливає.",
+        "operationId": "PizzeriasController_findActive",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PizzeriaResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Піцерії для самовивозу",
+        "tags": [
+          "pizzerias"
+        ]
+      }
+    },
+    "/api/v1/meta": {
+      "get": {
+        "description": "Числа, за якими сервер рахує ціни й знижки: опції піци, добавки, доставка, самовивіз,\nбонуси, години роботи. Фронтенд бере їх звідси й не дублює в коді.\nОстаточну ціну завжди рахує сервер.",
+        "operationId": "MetaController_getMeta",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetaResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Публічні константи",
+        "tags": [
+          "meta"
+        ]
+      }
+    },
+    "/api/v1/users/me": {
+      "get": {
+        "description": "Ім’я, пошта й статус підтвердження, телефон і адреса з першого замовлення, баланс бонусів.",
+        "operationId": "UsersController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserProfileDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` · `TOKEN_EXPIRED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cp_at": []
+          }
+        ],
+        "summary": "Профіль поточного користувача",
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "description": "Створює акаунт, одразу відкриває сесію (cookie `cp_at` і `cp_rt`) і надсилає код підтвердження на пошту.\nНепідтверджена пошта не заважає входу й замовленням — лише бонусам і знижці першого замовлення.\nЛіміт — 5 запитів на 15 хв для однієї пошти з однієї IP-адреси.",
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegisterResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`VALIDATION_FAILED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`EMAIL_TAKEN`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Реєстрація",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/verify-email": {
+      "post": {
+        "description": "Код із листа діє 10 хв; на один код — 5 спроб, далі потрібен новий код.\nЛіміт — 10 запитів на 15 хв з однієї IP-адреси.",
+        "operationId": "AuthController_verifyEmail",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyEmailDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthUserResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`VALIDATION_FAILED` · `CODE_INVALID` · `CODE_EXPIRED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` · `TOKEN_EXPIRED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`EMAIL_ALREADY_VERIFIED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`CODE_ATTEMPTS_EXCEEDED` · `RATE_LIMITED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cp_at": []
+          }
+        ],
+        "summary": "Підтвердження пошти кодом",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/verify-email/resend": {
+      "post": {
+        "description": "Не частіше ніж раз на 60 с. Новий код замінює попередній.\nЯкщо зарано — `429 RESEND_TOO_SOON` із заголовком `Retry-After` (секунди).",
+        "operationId": "AuthController_resendCode",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResendCodeResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` · `TOKEN_EXPIRED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`EMAIL_ALREADY_VERIFIED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`RESEND_TOO_SOON` · `RATE_LIMITED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cp_at": []
+          }
+        ],
+        "summary": "Надіслати код підтвердження знову",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "description": "Відкриває нову сесію (cookie `cp_at` і `cp_rt`). Невірна пошта й невірний пароль дають ту саму помилку.\nЛіміт — 5 запитів на 15 хв для однієї пошти з однієї IP-адреси.",
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthUserResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`VALIDATION_FAILED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`INVALID_CREDENTIALS`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Вхід",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "description": "Обмінює refresh-cookie `cp_rt` на нові `cp_at` і `cp_rt`; старий refresh після цього недійсний.\nПовторне використання старого refresh відкликає всю сесію (`SESSION_REUSED`).\nФронтенд має робити один refresh на всі вкладки одночасно.\nПри помилці обидві cookie стираються.",
+        "operationId": "AuthController_refresh",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthUserResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`SESSION_INVALID` · `SESSION_REUSED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Оновити сесію",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "description": "Відкликає сесію за refresh-cookie і стирає обидві cookie. Діє і з простроченим access-токеном.",
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "Вихід",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/session": {
+      "get": {
+        "description": "Для гостя — `{ user: null }` без помилки.\n`401 TOKEN_EXPIRED` — access-токен прострочений: зробіть `POST /auth/refresh` і повторіть запит.",
+        "operationId": "AuthController_session",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` · `TOKEN_EXPIRED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cp_at": []
+          }
+        ],
+        "summary": "Поточна сесія",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/orders/quote": {
+      "post": {
+        "description": "Рахує суму для екрана оформлення з позицій кошика: ціни позицій, знижку за самовивіз,\nдоставку й суму до сплати. Ціни, що прийшли від клієнта, не потрібні — сервер рахує сам.\nНічого не зберігає.",
+        "operationId": "OrdersController_quote",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`VALIDATION_FAILED` · `PRODUCT_OPTIONS_INVALID`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`CART_EMPTY` · `CART_LIMIT_EXCEEDED` · `CART_HAS_UNAVAILABLE_ITEMS`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Підсумок замовлення",
+        "tags": [
+          "orders"
+        ]
+      }
+    },
+    "/api/v1/orders": {
+      "post": {
+        "description": "Створює замовлення гостя або користувача, що увійшов. Ціни рахує сервер; позиції зберігаються знімком.\nОплата — при отриманні, час — «якнайшвидше».\n\nЗаголовок `Idempotency-Key` обов’язковий (8–100 символів `A–Z a–z 0–9 _ -`, зручно — UUID, новий для кожного оформлення).\nПовтор із тим самим ключем і тим самим тілом повертає вже створене замовлення, а не створює друге;\nтой самий ключ з іншим тілом — `409 IDEMPOTENCY_KEY_MISMATCH`.\n\nНедоступні товари — `409 CART_HAS_UNAVAILABLE_ITEMS`, у `details` — їхні позиції (`items.N`).",
+        "operationId": "OrdersController_create",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Ключ ідемпотентності.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`VALIDATION_FAILED` · `PRODUCT_OPTIONS_INVALID` · `IDEMPOTENCY_KEY_REQUIRED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`UNAUTHORIZED` · `TOKEN_EXPIRED`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`PIZZERIA_NOT_FOUND`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`CART_EMPTY` · `CART_LIMIT_EXCEEDED` · `CART_HAS_UNAVAILABLE_ITEMS` · `IDEMPOTENCY_KEY_MISMATCH`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cp_at": []
+          }
+        ],
+        "summary": "Оформлення замовлення",
+        "tags": [
+          "orders"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Chess Pizza API",
+    "description": "API сайту Chess Pizza: вітрина, кошик, оформлення, профіль із бонусами, адмін-панель.\n\nГроші — цілі числа в копійках, дати — ISO 8601 в UTC.\n\nУсі помилки мають один формат (`ErrorResponseDto`): машинний `code`, для помилок полів — `details`, і `requestId`, що збігається із заголовком `X-Request-Id`.\nБудь-який ендпоінт може відповісти `429 RATE_LIMITED` (із заголовком `Retry-After`) і `500 INTERNAL_ERROR`.",
+    "version": "1",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "cookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "cp_at"
+      }
+    },
+    "schemas": {
+      "HealthResponseDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "description": "Стан сервісу. Завжди `ok`: якщо база даних недоступна, відповідь — `503`.",
+            "example": "ok",
+            "enum": [
+              "ok"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "ErrorCode": {
+        "type": "string",
+        "enum": [
+          "VALIDATION_FAILED",
+          "UNAUTHORIZED",
+          "TOKEN_EXPIRED",
+          "FORBIDDEN",
+          "NOT_FOUND",
+          "CONFLICT",
+          "PAYLOAD_TOO_LARGE",
+          "RATE_LIMITED",
+          "INTERNAL_ERROR",
+          "INVALID",
+          "REQUIRED",
+          "NAME_TOO_SHORT",
+          "NAME_REQUIRED",
+          "EMAIL_INVALID",
+          "PASSWORD_TOO_SHORT",
+          "PHONE_INVALID",
+          "ADDRESS_INVALID",
+          "TERMS_NOT_ACCEPTED",
+          "PRICE_INVALID",
+          "PIZZA_PRICE_TOO_LOW",
+          "QUANTITY_INVALID",
+          "PIZZERIA_REQUIRED",
+          "CURSOR_INVALID",
+          "CODE_FORMAT_INVALID",
+          "UNKNOWN_FIELD",
+          "EMAIL_TAKEN",
+          "INVALID_CREDENTIALS",
+          "EMAIL_ALREADY_VERIFIED",
+          "CODE_INVALID",
+          "CODE_EXPIRED",
+          "CODE_ATTEMPTS_EXCEEDED",
+          "RESEND_TOO_SOON",
+          "SESSION_INVALID",
+          "SESSION_REUSED",
+          "RESET_TOKEN_INVALID",
+          "RESET_TOKEN_EXPIRED",
+          "PRODUCT_NOT_FOUND",
+          "PRODUCT_UNAVAILABLE",
+          "PRODUCT_OPTIONS_INVALID",
+          "CART_ITEM_NOT_FOUND",
+          "CART_LIMIT_EXCEEDED",
+          "CART_EMPTY",
+          "CART_HAS_UNAVAILABLE_ITEMS",
+          "ORDER_NOT_FOUND",
+          "ORDER_STATUS_TRANSITION_INVALID",
+          "PIZZERIA_NOT_FOUND",
+          "SLOT_UNAVAILABLE",
+          "BONUSES_UNAVAILABLE",
+          "IDEMPOTENCY_KEY_REQUIRED",
+          "IDEMPOTENCY_KEY_MISMATCH",
+          "FILE_REQUIRED",
+          "FILE_TOO_LARGE",
+          "FILE_TYPE_NOT_ALLOWED"
+        ],
+        "description": "Машинний код помилки. Текст для людини підставляє фронтенд."
+      },
+      "ErrorDetailDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "description": "Машинний код помилки поля. Текст для людини підставляє фронтенд.",
+            "example": "QUANTITY_INVALID",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ErrorCode"
+              }
+            ]
+          },
+          "field": {
+            "type": "string",
+            "description": "Поле запиту, якого стосується помилка. Вкладені поля — через крапку.",
+            "example": "items.0.quantity"
+          }
+        },
+        "required": [
+          "code",
+          "field"
+        ]
+      },
+      "ErrorResponseDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "description": "Машинний код помилки. Текст для людини підставляє фронтенд.",
+            "example": "VALIDATION_FAILED",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ErrorCode"
+              }
+            ]
+          },
+          "statusCode": {
+            "type": "number",
+            "description": "HTTP-статус відповіді.",
+            "example": 400
+          },
+          "message": {
+            "type": "string",
+            "description": "Короткий опис англійською — для розробника, не для показу користувачу.",
+            "example": "Validation failed"
+          },
+          "details": {
+            "description": "Помилки окремих полів. Є лише там, де помилка стосується конкретних полів запиту.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetailDto"
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Ідентифікатор запиту — той самий, що в заголовку `X-Request-Id`.",
+            "example": "0199a3f2-7c1e-7b7a-9f0e-2d6c5a4b3c21"
+          }
+        },
+        "required": [
+          "code",
+          "statusCode",
+          "message",
+          "requestId"
+        ]
+      },
+      "ProductCategory": {
+        "type": "string",
+        "enum": [
+          "PIZZA",
+          "DRINK",
+          "DESSERT"
+        ],
+        "description": "Категорія. Розмір, тісто й добавки є лише в піци."
+      },
+      "LocalizedTextDto": {
+        "type": "object",
+        "properties": {
+          "uk": {
+            "type": "string",
+            "description": "Текст українською.",
+            "example": "Маргарита"
+          },
+          "en": {
+            "type": "string",
+            "description": "Текст англійською. Якщо його немає, фронтенд показує український.",
+            "example": "Margherita"
+          }
+        },
+        "required": [
+          "uk"
+        ]
+      },
+      "ProductImageDto": {
+        "type": "object",
+        "properties": {
+          "card": {
+            "type": "string",
+            "description": "Для картки в меню: 4:3, 540×405.",
+            "example": "http://localhost:3000/files/products/margherita/card.webp"
+          },
+          "detail": {
+            "type": "string",
+            "description": "Для картки товару (модалки): 4:5, 760×950.",
+            "example": "http://localhost:3000/files/products/margherita/detail.webp"
+          },
+          "thumb": {
+            "type": "string",
+            "description": "Мініатюра для кошика: 1:1, 124×124.",
+            "example": "http://localhost:3000/files/products/margherita/thumb.webp"
+          }
+        },
+        "required": [
+          "card",
+          "detail",
+          "thumb"
+        ]
+      },
+      "ProductResponseDto": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "description": "Категорія. Розмір, тісто й добавки є лише в піци.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProductCategory"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Ідентифікатор товару (UUID).",
+            "example": "0199a3f2-7c1e-7b7a-9f0e-2d6c5a4b3c21"
+          },
+          "name": {
+            "description": "Назва.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          },
+          "description": {
+            "nullable": true,
+            "description": "Склад або короткий опис.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          },
+          "basePrice": {
+            "type": "number",
+            "description": "Ціна у копійках. Для піци — ціна розміру 30 см; надбавки за розмір і добавки — у `GET /meta`.",
+            "example": 24900
+          },
+          "weightGrams": {
+            "type": "number",
+            "nullable": true,
+            "description": "Вага у грамах (для піци — розміру 30 см). `null` — для напоїв.",
+            "example": 520
+          },
+          "volumeMl": {
+            "type": "number",
+            "nullable": true,
+            "description": "Об’єм у мілілітрах. `null` — для всього, крім напоїв."
+          },
+          "isVegetarian": {
+            "type": "boolean",
+            "description": "Вегетаріанське."
+          },
+          "spicyLevel": {
+            "type": "number",
+            "description": "Гострота від 0 до 4. Мітка «Гостре» — від 3.",
+            "example": 0
+          },
+          "image": {
+            "nullable": true,
+            "description": "Фото, обрізані під місця показу (WebP). `null` — фото немає, фронтенд показує заглушку.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProductImageDto"
+              }
+            ]
+          },
+          "popularity": {
+            "type": "number",
+            "description": "Продано штук за останні 30 днів. Список вітрини вже відсортований за цим полем.",
+            "example": 0
+          },
+          "isNew": {
+            "type": "boolean",
+            "description": "«Новинка»: товар додано менше ніж 30 днів тому."
+          },
+          "isHit": {
+            "type": "boolean",
+            "description": "«Хіт»: товар у трійці найпопулярніших."
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Коли товар додано — для сортування «новинки»."
+          }
+        },
+        "required": [
+          "category",
+          "id",
+          "name",
+          "description",
+          "basePrice",
+          "weightGrams",
+          "volumeMl",
+          "isVegetarian",
+          "spicyLevel",
+          "image",
+          "popularity",
+          "isNew",
+          "isHit",
+          "createdAt"
+        ]
+      },
+      "PizzeriaResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Ідентифікатор піцерії (UUID) — його передають при оформленні самовивозу.",
+            "example": "0199a3f2-7c1e-7b7a-9f0e-2d6c5a4b3c21"
+          },
+          "address": {
+            "description": "Адреса.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "address"
+        ]
+      },
+      "PizzaSize": {
+        "type": "string",
+        "enum": [
+          "CM25",
+          "CM30",
+          "CM35"
+        ],
+        "description": "Розмір піци."
+      },
+      "PizzaSizeOptionDto": {
+        "type": "object",
+        "properties": {
+          "size": {
+            "description": "Розмір піци.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PizzaSize"
+              }
+            ]
+          },
+          "diameterCm": {
+            "type": "number",
+            "description": "Діаметр у сантиметрах.",
+            "example": 25
+          },
+          "priceDelta": {
+            "type": "number",
+            "description": "Різниця з ціною піци 30 см, у копійках. Може бути від’ємною.",
+            "example": -6000
+          }
+        },
+        "required": [
+          "size",
+          "diameterCm",
+          "priceDelta"
+        ]
+      },
+      "Dough": {
+        "type": "string",
+        "enum": [
+          "TRADITIONAL",
+          "THIN"
+        ],
+        "description": "Тісто."
+      },
+      "DoughOptionDto": {
+        "type": "object",
+        "properties": {
+          "dough": {
+            "description": "Тісто.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Dough"
+              }
+            ]
+          },
+          "priceDelta": {
+            "type": "number",
+            "description": "Доплата за тісто у копійках.",
+            "example": 0
+          }
+        },
+        "required": [
+          "dough",
+          "priceDelta"
+        ]
+      },
+      "ToppingResponseDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Стабільний код добавки — саме його передають у кошик.",
+            "example": "burrata"
+          },
+          "name": {
+            "description": "Назва.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          },
+          "price": {
+            "type": "number",
+            "description": "Ціна у копійках.",
+            "example": 7900
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "price"
+        ]
+      },
+      "PizzaMetaDto": {
+        "type": "object",
+        "properties": {
+          "defaultSize": {
+            "description": "Розмір, для якого вказано `basePrice` товару; його ж обрано в картці за замовчуванням.",
+            "enum": [
+              "CM25",
+              "CM30",
+              "CM35"
+            ],
+            "type": "string",
+            "example": "CM30"
+          },
+          "sizes": {
+            "description": "Розміри й різниця в ціні відносно піци 30 см.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PizzaSizeOptionDto"
+            }
+          },
+          "doughs": {
+            "description": "Види тіста.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DoughOptionDto"
+            }
+          },
+          "toppings": {
+            "description": "Добавки, спільні для всіх піц, у порядку показу.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ToppingResponseDto"
+            }
+          }
+        },
+        "required": [
+          "defaultSize",
+          "sizes",
+          "doughs",
+          "toppings"
+        ]
+      },
+      "DeliveryMetaDto": {
+        "type": "object",
+        "properties": {
+          "fee": {
+            "type": "number",
+            "description": "Вартість доставки у копійках.",
+            "example": 7900
+          },
+          "freeFrom": {
+            "type": "number",
+            "description": "Сума страв у копійках, від якої доставка безкоштовна. Знижки й бонуси на поріг не впливають.",
+            "example": 60000
+          },
+          "etaMinutes": {
+            "type": "number",
+            "description": "Середній час доставки у хвилинах — час для «Якнайшвидше».",
+            "example": 35
+          }
+        },
+        "required": [
+          "fee",
+          "freeFrom",
+          "etaMinutes"
+        ]
+      },
+      "PickupMetaDto": {
+        "type": "object",
+        "properties": {
+          "discountPercent": {
+            "type": "number",
+            "description": "Знижка самовивозу у відсотках від суми страв.",
+            "example": 5
+          }
+        },
+        "required": [
+          "discountPercent"
+        ]
+      },
+      "BonusesMetaDto": {
+        "type": "object",
+        "properties": {
+          "cashbackPercent": {
+            "type": "number",
+            "description": "Кешбек балами у відсотках від частини страв, оплаченої грошима.",
+            "example": 5
+          },
+          "firstOrderDiscountPercent": {
+            "type": "number",
+            "description": "Знижка на перше замовлення у відсотках від суми страв.",
+            "example": 10
+          },
+          "kopecksPerPoint": {
+            "type": "number",
+            "description": "Скільки копійок в одному балі (1 бал = 1 ₴).",
+            "example": 100
+          }
+        },
+        "required": [
+          "cashbackPercent",
+          "firstOrderDiscountPercent",
+          "kopecksPerPoint"
+        ]
+      },
+      "WorkingHoursMetaDto": {
+        "type": "object",
+        "properties": {
+          "opensAt": {
+            "type": "string",
+            "description": "Початок доставки й видачі, `HH:mm` за часом `timeZone`.",
+            "example": "12:00"
+          },
+          "closesAt": {
+            "type": "string",
+            "description": "Кінець доставки й видачі, `HH:mm` за часом `timeZone`.",
+            "example": "23:30"
+          },
+          "timeZone": {
+            "type": "string",
+            "description": "Часовий пояс піцерії (IANA).",
+            "example": "Europe/Kyiv"
+          },
+          "slotLeadMinutes": {
+            "type": "number",
+            "description": "За скільки хвилин щонайменше можна обрати слот «До HH:00».",
+            "example": 60
+          }
+        },
+        "required": [
+          "opensAt",
+          "closesAt",
+          "timeZone",
+          "slotLeadMinutes"
+        ]
+      },
+      "MetaResponseDto": {
+        "type": "object",
+        "properties": {
+          "pizza": {
+            "description": "Опції піци: розміри, тісто, добавки.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PizzaMetaDto"
+              }
+            ]
+          },
+          "delivery": {
+            "description": "Доставка.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeliveryMetaDto"
+              }
+            ]
+          },
+          "pickup": {
+            "description": "Самовивіз.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PickupMetaDto"
+              }
+            ]
+          },
+          "bonuses": {
+            "description": "Бонуси й знижка першого замовлення.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BonusesMetaDto"
+              }
+            ]
+          },
+          "workingHours": {
+            "description": "Години роботи.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WorkingHoursMetaDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "pizza",
+          "delivery",
+          "pickup",
+          "bonuses",
+          "workingHours"
+        ]
+      },
+      "Role": {
+        "type": "string",
+        "enum": [
+          "USER",
+          "ADMIN"
+        ],
+        "description": "Роль: `ADMIN` бачить адмін-панель."
+      },
+      "Locale": {
+        "type": "string",
+        "enum": [
+          "uk",
+          "en"
+        ],
+        "description": "Мова листів."
+      },
+      "UserProfileDto": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "description": "Роль: `ADMIN` бачить адмін-панель.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Role"
+              }
+            ]
+          },
+          "locale": {
+            "description": "Мова листів.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Locale"
+              }
+            ]
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "description": "Телефон у форматі E.164. `null` — ще не було замовлення.",
+            "example": "+380671234567"
+          },
+          "address": {
+            "type": "string",
+            "nullable": true,
+            "description": "Адреса доставки. `null` — ще не було замовлення з доставкою."
+          },
+          "bonusBalance": {
+            "type": "number",
+            "description": "Баланс бонусів у балах (1 бал = 1 ₴).",
+            "example": 0
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Коли зареєструвався."
+          },
+          "id": {
+            "type": "string",
+            "description": "Ідентифікатор користувача (UUID).",
+            "example": "0199a3f2-7c1e-7b7a-9f0e-2d6c5a4b3c21"
+          },
+          "email": {
+            "type": "string",
+            "description": "E-mail у нижньому регістрі.",
+            "example": "olena@example.com"
+          },
+          "name": {
+            "type": "string",
+            "description": "Ім’я.",
+            "example": "Олена"
+          },
+          "emailVerified": {
+            "type": "boolean",
+            "description": "Пошту підтверджено кодом. Без підтвердження немає бонусів і знижки першого замовлення."
+          }
+        },
+        "required": [
+          "role",
+          "locale",
+          "phone",
+          "address",
+          "bonusBalance",
+          "createdAt",
+          "id",
+          "email",
+          "name",
+          "emailVerified"
+        ]
+      },
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "description": "Мова листів. Якщо не вказана — за заголовком `Accept-Language` (`uk`, `ru`, `be` → `uk`, інакше `en`).",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Locale"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Ім’я, від 2 до 100 символів (пробіли по краях обрізаються).",
+            "example": "Олена",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "email": {
+            "type": "string",
+            "description": "E-mail у форматі `x@y.z`, до 254 символів. Зберігається в нижньому регістрі.",
+            "example": "olena@example.com",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "description": "Пароль, від 8 до 128 символів.",
+            "example": "pizza-lover-42",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "termsAccepted": {
+            "type": "boolean",
+            "description": "Згода з умовами сервісу — має бути `true`."
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "password",
+          "termsAccepted"
+        ]
+      },
+      "UserDto": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "description": "Роль: `ADMIN` бачить адмін-панель.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Role"
+              }
+            ]
+          },
+          "locale": {
+            "description": "Мова листів.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Locale"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Ідентифікатор користувача (UUID).",
+            "example": "0199a3f2-7c1e-7b7a-9f0e-2d6c5a4b3c21"
+          },
+          "email": {
+            "type": "string",
+            "description": "E-mail у нижньому регістрі.",
+            "example": "olena@example.com"
+          },
+          "name": {
+            "type": "string",
+            "description": "Ім’я.",
+            "example": "Олена"
+          },
+          "emailVerified": {
+            "type": "boolean",
+            "description": "Пошту підтверджено кодом. Без підтвердження немає бонусів і знижки першого замовлення."
+          }
+        },
+        "required": [
+          "role",
+          "locale",
+          "id",
+          "email",
+          "name",
+          "emailVerified"
+        ]
+      },
+      "RegisterResponseDto": {
+        "type": "object",
+        "properties": {
+          "retryAfter": {
+            "type": "number",
+            "description": "Через скільки секунд можна надіслати код знову. `0` — лист не вдалося відправити, можна одразу.",
+            "example": 60
+          },
+          "user": {
+            "description": "Користувач поточної сесії.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "retryAfter",
+          "user"
+        ]
+      },
+      "VerifyEmailDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Шестизначний код із листа.",
+            "example": "482913",
+            "pattern": "^\\d{6}$"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "AuthUserResponseDto": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "description": "Користувач поточної сесії.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "user"
+        ]
+      },
+      "ResendCodeResponseDto": {
+        "type": "object",
+        "properties": {
+          "retryAfter": {
+            "type": "number",
+            "description": "Через скільки секунд можна надіслати код знову. `0` — лист не вдалося відправити, можна одразу.",
+            "example": 60
+          }
+        },
+        "required": [
+          "retryAfter"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "E-mail акаунта (регістр не важливий).",
+            "example": "olena@example.com",
+            "maxLength": 254
+          },
+          "password": {
+            "type": "string",
+            "description": "Пароль.",
+            "example": "pizza-lover-42",
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "SessionResponseDto": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "nullable": true,
+            "description": "Користувач сесії; `null` — гість.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "user"
+        ]
+      },
+      "Fulfillment": {
+        "type": "string",
+        "enum": [
+          "DELIVERY",
+          "PICKUP"
+        ],
+        "description": "Доставка чи самовивіз."
+      },
+      "OrderItemInputDto": {
+        "type": "object",
+        "properties": {
+          "size": {
+            "description": "Розмір — обов’язковий для піци, для інших товарів його не передають.",
+            "enum": [
+              "CM25",
+              "CM30",
+              "CM35"
+            ],
+            "type": "string",
+            "example": "CM30"
+          },
+          "dough": {
+            "description": "Тісто — обов’язкове для піци, для інших товарів його не передають.",
+            "enum": [
+              "TRADITIONAL",
+              "THIN"
+            ],
+            "type": "string",
+            "example": "TRADITIONAL"
+          },
+          "productId": {
+            "type": "string",
+            "description": "Ідентифікатор товару (UUID).",
+            "example": "0199a3f2-7c1e-7b7a-9f0e-2d6c5a4b3c21",
+            "format": "uuid"
+          },
+          "toppingCodes": {
+            "description": "Коди добавок з `GET /meta` (лише для піци, без повторів).",
+            "example": [
+              "burrata"
+            ],
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "quantity": {
+            "type": "number",
+            "description": "Кількість, від 1 до 99.",
+            "example": 2,
+            "minimum": 1,
+            "maximum": 99
+          }
+        },
+        "required": [
+          "productId",
+          "quantity"
+        ]
+      },
+      "QuoteOrderDto": {
+        "type": "object",
+        "properties": {
+          "fulfillment": {
+            "description": "Доставка чи самовивіз.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Fulfillment"
+              }
+            ]
+          },
+          "items": {
+            "description": "Позиції кошика (кошик живе на фронтенді). Від 1 до 30 позицій; ціни сервер рахує сам.\nПорожній список — `409 CART_EMPTY`, понад 30 — `409 CART_LIMIT_EXCEEDED`.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderItemInputDto"
+            }
+          }
+        },
+        "required": [
+          "fulfillment",
+          "items"
+        ]
+      },
+      "OrderedToppingDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Код добавки.",
+            "example": "burrata"
+          },
+          "name": {
+            "description": "Назва.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          },
+          "price": {
+            "type": "number",
+            "description": "Ціна добавки у копійках.",
+            "example": 7900
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "price"
+        ]
+      },
+      "OrderLineDto": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "description": "Категорія товару.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProductCategory"
+              }
+            ]
+          },
+          "size": {
+            "nullable": true,
+            "description": "Розмір піци; `null` — не піца.",
+            "enum": [
+              "CM25",
+              "CM30",
+              "CM35"
+            ],
+            "type": "string",
+            "example": "CM35"
+          },
+          "dough": {
+            "nullable": true,
+            "description": "Тісто; `null` — не піца.",
+            "enum": [
+              "TRADITIONAL",
+              "THIN"
+            ],
+            "type": "string",
+            "example": "TRADITIONAL"
+          },
+          "productId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Ідентифікатор товару (UUID). `null` — товар видалили назавжди.",
+            "example": "0199a3f2-7c1e-7b7a-9f0e-2d6c5a4b3c21"
+          },
+          "name": {
+            "description": "Назва товару на момент замовлення.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedTextDto"
+              }
+            ]
+          },
+          "toppings": {
+            "description": "Добавки з цінами на момент замовлення.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderedToppingDto"
+            }
+          },
+          "unitPrice": {
+            "type": "number",
+            "description": "Ціна однієї штуки у копійках (розмір, тісто й добавки враховано).",
+            "example": 42800
+          },
+          "quantity": {
+            "type": "number",
+            "description": "Кількість.",
+            "example": 1
+          },
+          "lineTotal": {
+            "type": "number",
+            "description": "Сума позиції у копійках.",
+            "example": 42800
+          }
+        },
+        "required": [
+          "category",
+          "size",
+          "dough",
+          "productId",
+          "name",
+          "toppings",
+          "unitPrice",
+          "quantity",
+          "lineTotal"
+        ]
+      },
+      "QuoteResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "Позиції з цінами, порахованими сервером.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLineDto"
+            }
+          },
+          "itemsSubtotal": {
+            "type": "number",
+            "description": "Сума страв у копійках.",
+            "example": 50700
+          },
+          "pickupDiscount": {
+            "type": "number",
+            "description": "Знижка за самовивіз (5 % від суми страв, до цілої гривні) у копійках; для доставки — 0.",
+            "example": 0
+          },
+          "deliveryFee": {
+            "type": "number",
+            "description": "Вартість доставки у копійках: 0 для самовивозу й від 600 ₴ суми страв.",
+            "example": 7900
+          },
+          "freeDeliveryRemaining": {
+            "type": "number",
+            "description": "Скільки ще додати страв до безкоштовної доставки, у копійках; 0 — вже безкоштовно.",
+            "example": 9300
+          },
+          "total": {
+            "type": "number",
+            "description": "До сплати у копійках.",
+            "example": 58600
+          }
+        },
+        "required": [
+          "items",
+          "itemsSubtotal",
+          "pickupDiscount",
+          "deliveryFee",
+          "freeDeliveryRemaining",
+          "total"
+        ]
+      },
+      "CreateOrderDto": {
+        "type": "object",
+        "properties": {
+          "fulfillment": {
+            "description": "Доставка чи самовивіз.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Fulfillment"
+              }
+            ]
+          },
+          "items": {
+            "description": "Позиції кошика (кошик живе на фронтенді). Від 1 до 30 позицій; ціни сервер рахує сам.\nПорожній список — `409 CART_EMPTY`, понад 30 — `409 CART_LIMIT_EXCEEDED`.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderItemInputDto"
+            }
+          },
+          "name": {
+            "type": "string",
+            "description": "Ім’я отримувача, від 2 до 100 символів.",
+            "example": "Олена",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "phone": {
+            "type": "string",
+            "description": "Телефон: `+380XXXXXXXXX` або `0XXXXXXXXX`, можна з пробілами, дефісами й дужками.\nУ відповіді — у форматі E.164.",
+            "example": "+380 67 123 45 67"
+          },
+          "address": {
+            "type": "string",
+            "description": "Адреса доставки: від 5 символів і з номером будинку. Обов’язкова для доставки, для самовивозу ігнорується.",
+            "example": "вул. Хрещатик, 22, кв. 5",
+            "minLength": 5,
+            "maxLength": 200
+          },
+          "courierComment": {
+            "type": "string",
+            "description": "Коментар кур’єру (під’їзд, поверх, домофон), до 500 символів. Лише для доставки.",
+            "example": "Домофон 5, третій поверх",
+            "maxLength": 500
+          },
+          "pizzeriaId": {
+            "type": "string",
+            "description": "Піцерія для самовивозу (`GET /pizzerias`). Обов’язкова для самовивозу, для доставки ігнорується.",
+            "example": "0199a3f2-7c1e-7b7a-9f0e-2d6c5a4b3c21",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "fulfillment",
+          "items",
+          "name",
+          "phone"
+        ]
+      },
+      "OrderStatus": {
+        "type": "string",
+        "enum": [
+          "ACCEPTED",
+          "BAKING",
+          "ON_THE_WAY",
+          "DELIVERED",
+          "CANCELLED"
+        ],
+        "description": "Статус. Нове замовлення — завжди `ACCEPTED`."
+      },
+      "PaymentMethod": {
+        "type": "string",
+        "enum": [
+          "ON_RECEIPT"
+        ],
+        "description": "Спосіб оплати. Поки лише при отриманні."
+      },
+      "OrderResponseDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "description": "Статус. Нове замовлення — завжди `ACCEPTED`.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderStatus"
+              }
+            ]
+          },
+          "fulfillment": {
+            "description": "Доставка чи самовивіз.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Fulfillment"
+              }
+            ]
+          },
+          "paymentMethod": {
+            "description": "Спосіб оплати. Поки лише при отриманні.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentMethod"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "Ідентифікатор замовлення (UUID).",
+            "example": "0199a3f2-7c1e-7b7a-9f0e-2d6c5a4b3c21"
+          },
+          "number": {
+            "type": "number",
+            "description": "Номер замовлення для людей (`#42`).",
+            "example": 42
+          },
+          "pizzeriaId": {
+            "type": "string",
+            "nullable": true,
+            "description": "Піцерія самовивозу; `null` — доставка."
+          },
+          "address": {
+            "type": "string",
+            "nullable": true,
+            "description": "Адреса доставки; `null` — самовивіз."
+          },
+          "courierComment": {
+            "type": "string",
+            "nullable": true,
+            "description": "Коментар кур’єру."
+          },
+          "contactName": {
+            "type": "string",
+            "description": "Ім’я отримувача.",
+            "example": "Олена"
+          },
+          "contactPhone": {
+            "type": "string",
+            "description": "Телефон у форматі E.164.",
+            "example": "+380671234567"
+          },
+          "items": {
+            "description": "Позиції — знімок на момент замовлення.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLineDto"
+            }
+          },
+          "itemsSubtotal": {
+            "type": "number",
+            "description": "Сума страв у копійках.",
+            "example": 50700
+          },
+          "pickupDiscount": {
+            "type": "number",
+            "description": "Знижка за самовивіз у копійках.",
+            "example": 0
+          },
+          "deliveryFee": {
+            "type": "number",
+            "description": "Вартість доставки у копійках.",
+            "example": 7900
+          },
+          "total": {
+            "type": "number",
+            "description": "До сплати у копійках.",
+            "example": 58600
+          },
+          "etaMinutes": {
+            "type": "number",
+            "description": "Орієнтовний час приготування й доставки, у хвилинах.",
+            "example": 35
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Коли створено."
+          }
+        },
+        "required": [
+          "status",
+          "fulfillment",
+          "paymentMethod",
+          "id",
+          "number",
+          "pizzeriaId",
+          "address",
+          "courierComment",
+          "contactName",
+          "contactPhone",
+          "items",
+          "itemsSubtotal",
+          "pickupDiscount",
+          "deliveryFee",
+          "total",
+          "etaMinutes",
+          "createdAt"
+        ]
+      }
+    }
+  }
+}
