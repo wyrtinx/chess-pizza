@@ -178,6 +178,7 @@
   --spacing-control-qty-pad-y-md: var(--control-qty-pad-y-md);
   --spacing-control-qty-pad-x-md: var(--control-qty-pad-x-md);
   --spacing-control-qty-gap-md: var(--control-qty-gap-md);
+  --spacing-counter-sm: var(--size-counter-sm);
 
   /* Text styles: font-size, line-height, letter-spacing, weight */
   --text-display: var(--type-display);
@@ -268,6 +269,14 @@
   --shadow-focus-ring-inverse:
     0 0 0 2px var(--color-bg-inverse), 0 0 0 4px var(--prim-sand-50),
     0 0 10px 4px var(--color-effect-focus-glow-inverse);
+}
+
+@utility bg-stripes {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-bg-placeholder-stripe) 0 12px,
+    var(--color-bg-placeholder) 12px 24px
+  );
 }
 
 @layer base {

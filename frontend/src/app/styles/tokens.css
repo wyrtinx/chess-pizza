@@ -155,6 +155,7 @@
   --control-qty-pad-y-md: 5px;
   --control-qty-pad-x-md: 7px;
   --control-qty-gap-md: 6px;
+  --size-counter-sm: 18px;
 
   /* Layout: Mobile */
   --layout-page-gutter: 16px;
