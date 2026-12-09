@@ -259,6 +259,14 @@
     0 0 10px 4px var(--color-effect-focus-glow-inverse);
 }
 
+@utility bg-stripes {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-bg-placeholder-stripe) 0 12px,
+    var(--color-bg-placeholder) 12px 24px
+  );
+}
+
 @layer base {
   html {
     background-color: var(--color-bg-page);
