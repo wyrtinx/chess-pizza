@@ -1,6 +1,7 @@
 # Lock file and generated API contract
 bun.lock
 backend/openapi.json
+frontend/src/shared/api/schema.d.ts
 
 # Project rules and working docs keep their own formatting
 .claude/

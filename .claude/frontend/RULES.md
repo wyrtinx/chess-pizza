@@ -24,7 +24,7 @@
 | --- | --- |
 | Рантайм, пакети | **Bun** (пакети — з кореня з `--filter frontend`) |
 | Збирання, dev-сервер | **Vite 8**, SPA |
-| UI | **React 19**, **TypeScript 7** `strict` + `noUncheckedIndexedAccess` |
+| UI | **React 19**, **TypeScript 6** `strict` + `noUncheckedIndexedAccess` (7 не підтримує `openapi-typescript`) |
 | Стилі | **Tailwind CSS 4** (`@tailwindcss/vite`), токени Figma — у `@theme` |
 | Маршрути | **React Router 8** |
 | Дані з API | **TanStack Query 5** + **openapi-fetch**; типи — **openapi-typescript** з `backend/openapi.json` |
@@ -50,7 +50,10 @@ frontend/
 ├─ scripts/              build-icons.ts
 └─ src/
    ├─ main.tsx
-   ├─ app/               провайдери, роутер, глобальні стилі й токени
+   ├─ app/               App.tsx — провайдери + RouterProvider
+   │  ├─ providers/      query-client.ts …
+   │  ├─ router/         router.ts, RootLayout/
+   │  └─ styles/         index.css (@theme), tokens.css (змінні Figma)
    ├─ pages/             home/ menu/ checkout/ terms/ not-found/
    ├─ features/          дії користувача: cart/ product-options/ menu-filters/ checkout-form/
    ├─ entities/          предметні сутності: product/ pizzeria/ meta/
@@ -58,7 +61,7 @@ frontend/
       ├─ ui/             примітиви з Figma: Button/ Dialog/ TextField/ … + index.ts
       ├─ assets/icons/   svg/ (з Figma) · tsx/ (згенеровані) · index.ts (згенерований)
       ├─ api/            client.ts, schema.d.ts (згенерований), errors.ts + index.ts
-      ├─ i18n/           en.ts, uk.ts, провайдер, use-t.ts + index.ts
+      ├─ i18n/           messages/ (en.ts, uk.ts), locale.ts, translate.ts, I18nProvider/, use-t.ts + index.ts
       └─ lib/            cn.ts, format-price.ts, phone.ts … + index.ts
 ```
 
@@ -88,7 +91,7 @@ features/cart/
 - **Усередині** сегмента чи слайсу — тільки **відносні** імпорти (`../Text`), ніколи через власний barrel: інакше цикл.
 - У barrel — лише явні іменовані експорти (`export { Button } from './Button/Button'`), без `export *`.
 - Важких залежностей у `shared` не кладемо — їх отримала б кожна сторінка; таке живе в `features`.
-- Перевіряє лінтер: `import/no-cycle`, заборона глибоких шляхів і імпорту вгору по шарах.
+- Перевіряє лінтер (`frontend/.oxlintrc.json`): `import/no-cycle`; `no-restricted-imports` — глибокі шляхи через `@/`, а в `overrides` по шарах — імпорт угору й між слайсами одного шару, у `shared` — будь-який `@/`. Відносні шляхи, що виходять за межі слайсу (`../../features/…`), лінтер не ловить — так не пишемо.
 - Чому barrel без плагінів і що робити, якщо проєкт виросте, — `.claude/docs/tooling/frontend.md`, розділ «Barrel-файли».
 
 **Інше**
@@ -132,7 +135,9 @@ features/cart/
 ## 6. Стилі й дизайн
 
 - **Figma — джерело правди** для вигляду; HTML-прототип — ні.
-- Токени Figma — у `@theme` Tailwind з тими самими іменами, що в code syntax Figma (`--color-bg-page`, `--radius-lg`, `--space-16`). **Довільних значень немає** (`bg-[#aa5921]`, `p-[13px]`): бракує токена — додаємо в тему.
+- Токени Figma — CSS-змінні з тими самими іменами, що в code syntax Figma (`--color-bg-page`, `--space-16`, `--layout-page-gutter`), у `app/styles/tokens.css`; режими Mobile / Tablet / Desktop — медіазапитами `sm` / `lg`. `@theme` в `app/styles/index.css` відкриває їх як утиліти, а стандартні шкали Tailwind (палітра, відступи, розміри тексту, тіні, брейкпоінти) вимкнено — інших класів просто немає.
+- Класи: кольори — `bg-page`, `bg-accent-hover`, `text-primary`, `text-icon-default`, `border-control`, `divide-divider`; відступи й розміри — за іменем токена, **у пікселях**: `p-16` = 16 px, `gap-grid`, `px-gutter`, `py-section`, `min-h-touch`, `px-control-pad-x-md`; текст — стиль Figma: `text-h1`, `text-body-m`, `text-label-nav` + `font-heading` (Rubik) для Heading / Code / Number, решта — Manrope за замовчуванням; радіуси — `rounded-sm` … `rounded-lg`; тіні — `shadow-s`, `shadow-focus-ring`; ширина контенту — `max-w-content`.
+- **Довільних значень немає** (`bg-[#aa5921]`, `p-[13px]`): бракує токена — додаємо в тему (і в `cn.ts`, якщо це нове ім’я тексту, відступу чи тіні).
 - Шрифти Rubik і Manrope — локально (self-host), без запитів до Google Fonts.
 - Mobile-first; брейкпоінти — `sm` 640, `lg` 1024 (HANDOFF, «Адаптив»).
 - Умовні класи — через `cn()`; класи сортує Prettier.
