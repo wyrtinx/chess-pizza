@@ -2,6 +2,7 @@ export { Counter, type CounterProps, type CounterSize, type CounterTone } from '
 export { Divider, type DividerOrientation, type DividerProps } from './Divider/Divider';
 export { Link, type LinkProps, type LinkSize } from './Link/Link';
 export { Logo, type LogoProps, type LogoSize } from './Logo/Logo';
+export { Radio, type RadioProps } from './Radio/Radio';
 export {
   Skeleton,
   type SkeletonProps,
