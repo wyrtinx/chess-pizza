@@ -3,6 +3,14 @@ export { Divider, type DividerOrientation, type DividerProps } from './Divider/D
 export { Link, type LinkProps, type LinkSize } from './Link/Link';
 export { Logo, type LogoProps, type LogoSize } from './Logo/Logo';
 export {
+  Segmented,
+  type SegmentedOption,
+  type SegmentedProps,
+  type SegmentedSize,
+  type SegmentedTone,
+  type SegmentedVariant,
+} from './Segmented/Segmented';
+export {
   Skeleton,
   type SkeletonProps,
   type SkeletonRadius,
