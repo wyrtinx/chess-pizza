@@ -29,6 +29,8 @@
   --font-body: 'Manrope Variable', system-ui, sans-serif;
   --font-heading: 'Rubik Variable', system-ui, sans-serif;
   --default-font-family: var(--font-body);
+
+  --animate-spinner: spin 900ms linear infinite;
 }
 
 @theme inline {
@@ -89,6 +91,12 @@
   --text-color-icon-accent: var(--color-icon-accent);
   --text-color-icon-success: var(--color-icon-success);
   --text-color-icon-danger: var(--color-icon-danger);
+
+  /* SVG strokes (Spinner) → stroke-accent, stroke-surface-2 … */
+  --stroke-accent: var(--color-bg-accent);
+  --stroke-surface-2: var(--color-bg-surface-2);
+  --stroke-on-accent: var(--color-text-on-accent);
+  --stroke-counter-on-accent: var(--color-bg-counter-on-accent);
 
   /* border/* → border-control, divide-divider … */
   --border-color-control: var(--color-border-control);
