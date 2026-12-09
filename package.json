@@ -2,17 +2,20 @@
   "name": "chess-pizza",
   "private": true,
   "workspaces": [
-    "backend"
+    "backend",
+    "frontend"
   ],
   "scripts": {
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "bun run --filter backend typecheck",
+    "typecheck": "bun run --filter '*' typecheck",
     "test": "bun run --filter backend test",
-    "build": "bun run --filter backend build",
+    "build": "bun run --filter '*' build",
     "openapi": "bun run --filter backend openapi",
+    "api:types": "bun run --filter frontend api:types",
+    "dev:web": "bun run --filter frontend dev",
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down"
   },
@@ -20,6 +23,7 @@
     "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
     "oxlint": "^1.93.0",
     "oxlint-tsgolint": "^7.0.2007",
-    "prettier": "^3.10.1"
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1"
   }
 }
