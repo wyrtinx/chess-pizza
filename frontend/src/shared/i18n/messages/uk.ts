@@ -5,6 +5,7 @@ export const uk: Messages = {
     siteName: 'Chess Pizza',
     pageTitle: '{page} — Chess Pizza',
     loading: 'Завантаження',
+    logoLabel: 'Chess Pizza — на головну',
   },
   menu: {
     title: 'Меню',
