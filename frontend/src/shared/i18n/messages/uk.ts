@@ -4,6 +4,7 @@ export const uk: Messages = {
   common: {
     siteName: 'Chess Pizza',
     pageTitle: '{page} — Chess Pizza',
+    loading: 'Завантаження',
   },
   menu: {
     title: 'Меню',

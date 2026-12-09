@@ -5,7 +5,6 @@ import { cn } from '../../../lib';
 export type IconSize = 16 | 20 | 24;
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'children' | 'width' | 'height'> {
-  /** Pixel size from the Figma variants; the stroke scales with it. */
   size?: IconSize;
 }
 
@@ -13,7 +12,7 @@ interface IconBaseProps extends IconProps {
   children: ReactNode;
 }
 
-/** Shared 24×24 outline frame for the generated icons in ../tsx. */
+// One 24 viewBox: stroke 2.5 scales to the Figma 2.08 / 1.67 at sizes 20 / 16
 export function IconBase({ size = 24, className, children, ...props }: IconBaseProps) {
   return (
     <svg

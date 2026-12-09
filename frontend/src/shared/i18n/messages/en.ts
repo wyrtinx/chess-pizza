@@ -2,6 +2,7 @@ export const en = {
   common: {
     siteName: 'Chess Pizza',
     pageTitle: '{page} — Chess Pizza',
+    loading: 'Loading',
   },
   menu: {
     title: 'Menu',

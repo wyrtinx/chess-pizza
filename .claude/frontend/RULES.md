@@ -136,7 +136,7 @@ features/cart/
 
 - **Figma — джерело правди** для вигляду; HTML-прототип — ні.
 - Токени Figma — CSS-змінні з тими самими іменами, що в code syntax Figma (`--color-bg-page`, `--space-16`, `--layout-page-gutter`), у `app/styles/tokens.css`; режими Mobile / Tablet / Desktop — медіазапитами `sm` / `lg`. `@theme` в `app/styles/index.css` відкриває їх як утиліти, а стандартні шкали Tailwind (палітра, відступи, розміри тексту, тіні, брейкпоінти) вимкнено — інших класів просто немає.
-- Класи: кольори — `bg-page`, `bg-accent-hover`, `text-primary`, `text-icon-default`, `border-control`, `divide-divider`; відступи й розміри — за іменем токена, **у пікселях**: `p-16` = 16 px, `gap-grid`, `px-gutter`, `py-section`, `min-h-touch`, `px-control-pad-x-md`; текст — стиль Figma: `text-h1`, `text-body-m`, `text-label-nav` + `font-heading` (Rubik) для Heading / Code / Number, решта — Manrope за замовчуванням; радіуси — `rounded-sm` … `rounded-lg`; тіні — `shadow-s`, `shadow-focus-ring`; ширина контенту — `max-w-content`.
+- Класи: кольори — `bg-page`, `bg-accent-hover`, `text-primary`, `text-icon-default`, `border-control`, `divide-divider`, контур SVG — `stroke-accent`; відступи й розміри — за іменем токена, **у пікселях**: `p-16` = 16 px, `gap-grid`, `px-gutter`, `py-section`, `min-h-touch`, `px-control-pad-x-md`; текст — стиль Figma: `text-h1`, `text-body-m`, `text-label-nav` + `font-heading` (Rubik) для Heading / Code / Number, решта — Manrope за замовчуванням; радіуси — `rounded-sm` … `rounded-lg`; тіні — `shadow-s`, `shadow-focus-ring`; ширина контенту — `max-w-content`.
 - **Довільних значень немає** (`bg-[#aa5921]`, `p-[13px]`): бракує токена — додаємо в тему (і в `cn.ts`, якщо це нове ім’я тексту, відступу чи тіні).
 - Шрифти Rubik і Manrope — локально (self-host), без запитів до Google Fonts.
 - Mobile-first; брейкпоінти — `sm` 640, `lg` 1024 (HANDOFF, «Адаптив»).
@@ -151,6 +151,14 @@ features/cart/
 - Модалка й шторка (картка товару, кошик, bottom sheet) — нативний **`<dialog>`** через `showModal()`: Esc, верхній шар, `::backdrop` і недоступний фон браузер дає сам; блокування скролу й повернення фокусу — наші.
 - Решта інтерактивного (select «Коли», сортування, Segmented, тости) — за патернами **WAI-ARIA APG**: ролі, `aria-*`, клавіатура, фокус.
 - Компоненти, варіанти й props — як у Figma: назви компонентів і рядок «У коді: props …» з опису на дошці компонента.
+- **Компонент `shared/ui` — за зразком `Spinner`:**
+  - `Spinner/Spinner.tsx` експортує компонент і його типи (`SpinnerProps`, `SpinnerSize`, `SpinnerTone`); `Spinner/Spinner.stories.tsx` — поруч; у `shared/ui/index.ts` — `export { Spinner, type SpinnerProps, … } from './Spinner/Spinner'`.
+  - Props розширюють props кореневого тегу (`ComponentProps<'output'>`, `SVGProps` …) через `Omit` того, що компонент задає сам; `className` склеюється через `cn`.
+  - Варіанти — об’єкт-мапа класів `satisfies Record<Tone, …>`, без cva та інших бібліотек; числові розміри з Figma (16 / 20 / 24) — числом у props.
+  - Тексти (`aria-label`, приховані підписи) — з i18n: спільні — у `common.*`.
+  - Роль — нативним тегом, якщо він є (`<output>` замість `role="status"`, `<hr>` замість `role="separator"`): так вимагає `jsx-a11y/prefer-tag-over-role`.
+  - Story: `title: 'Atoms/<Name>'` чи `'Molecules/<Name>'` — як сторінка Figma; `Default` з контролами + `Variants` з усіма варіантами й станами дошки; на тлі, як у Figma (`onAccent` — на `bg-accent`). Вкладка Accessibility — без порушень.
+  - Бракує класу (колір, анімація) — додаємо токен у `app/styles/index.css`, довільних значень не пишемо.
 - **Іконки** — SVG зі сторінки Icons у Figma (45 іконок у стилі Lucide):
   - `src/shared/assets/icons/svg/` — вихідні SVG (варіант `Size=24`), вивантажені з Figma через MCP без змін; `tsx/` — по компоненту на іконку; `index.ts` — barrel. Усе в `tsx/` і `index.ts` генерує `frontend/scripts/build-icons.ts` (`bun run icons`), руками не правимо. Повторний запуск нічого не змінює.
   - Імена — з Figma: `Icon/userPlus` → `svg/user-plus.svg` → `UserPlusIcon`.
@@ -201,7 +209,8 @@ features/cart/
 - Лише функціональні компоненти й **іменовані експорти**; `default export` — тільки там, де його вимагає інструмент (`vite.config.ts`, `.storybook/main.ts` і `preview.tsx`).
 - Без `console`.
 - Імпорти сортує Prettier. CSS-імпорти — **останніми** у файлі: імпорт без змінних (`import './x.css'`) плагін не переносить, він ділить список на частини.
-- Код, імена й коментарі — англійською. **Коментарів — мінімум**, лише де без них незрозуміло, одним рядком.
+- Код, імена й коментарі — англійською. **Коментарів — мінімум**, одним рядком, і лише там, де без них код прочитають неправильно й «полагодять»: число, що не збігається з Figma на вигляд (`strokeWidth: 3` дає 2 / 2.5 / 3), незвичний тег чи обхідне рішення.
+  - Не пишемо: що робить компонент чи функція, JSDoc до props, що переказує назву (`tone`, `size`), розділові коментарі в коді.
 - **Тестів немає.** Перед «готово» обов’язково: `bun run typecheck`, `bun run lint`, `bun run format:check`, `bun run build` і перевірка в браузері на трьох ширинах (375 / 768 / 1440).
 
 ---
