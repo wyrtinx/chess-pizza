@@ -13,7 +13,7 @@ export interface SpinnerProps extends Omit<ComponentProps<'output'>, 'children'>
 
 const toneClasses = {
   accent: { track: 'stroke-surface-2', arc: 'stroke-accent' },
-  onAccent: { track: 'stroke-counter-on-accent/24', arc: 'stroke-on-accent' },
+  onAccent: { track: 'stroke-counter-on-accent', arc: 'stroke-on-accent' },
 } satisfies Record<SpinnerTone, { track: string; arc: string }>;
 
 // Scales to the Figma stroke 2 / 2.5 / 3 at sizes 16 / 20 / 24
