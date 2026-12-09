@@ -167,6 +167,8 @@
   --spacing-control-qty-pad-y-md: var(--control-qty-pad-y-md);
   --spacing-control-qty-pad-x-md: var(--control-qty-pad-x-md);
   --spacing-control-qty-gap-md: var(--control-qty-gap-md);
+  /* Component sizes without a Figma variable */
+  --spacing-counter-sm: 1.125rem;
 
   /* Text styles: font-size, line-height, letter-spacing, weight */
   --text-display: var(--type-display);

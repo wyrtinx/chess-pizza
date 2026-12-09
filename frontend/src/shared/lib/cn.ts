@@ -37,6 +37,7 @@ const twMerge = extendTailwindMerge({
         'grid',
         'card',
         'touch',
+        'counter-sm',
         (value: string) => value.startsWith('control-'),
       ],
       shadow: [
