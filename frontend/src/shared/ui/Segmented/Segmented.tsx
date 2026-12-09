@@ -71,7 +71,6 @@ export function Segmented<T extends string>({
     <div
       role="radiogroup"
       className={cn(
-        'max-w-full overflow-x-auto',
         full ? 'flex w-full' : 'inline-flex',
         trackSizeClasses[size],
         toneClasses[tone],
