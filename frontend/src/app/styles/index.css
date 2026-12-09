@@ -128,9 +128,8 @@
   --spacing-grid: var(--layout-grid-gap);
   --spacing-card: var(--layout-card-padding);
   --spacing-touch: var(--layout-touch-min);
-  /* Logo mark 30 / 64: no Figma variable */
-  --spacing-logo-sm: 1.875rem;
-  --spacing-logo-lg: 4rem;
+  --spacing-logo-sm: var(--size-logo-sm);
+  --spacing-logo-lg: var(--size-logo-lg);
   --spacing-control-pad-y-xs: var(--control-pad-y-xs);
   --spacing-control-pad-x-xs: var(--control-pad-x-xs);
   --spacing-control-gap-xs: var(--control-gap-xs);
