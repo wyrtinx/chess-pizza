@@ -28,7 +28,7 @@ chess-pizza/
 
 - **Oxlint** (type-aware через `oxlint-tsgolint`), ESLint не використовуємо. Спільні правила — `/.oxlintrc.json`; у воркспейсі — свій `.oxlintrc.json`, який підключає кореневий через `extends` і додає лише своє (плагіни, `env`, винятки). `options.typeAware` і `maxWarnings: 0` — тільки в корені.
 - **Prettier** — один `/.prettierrc` у корені (імпорти сортує `@ianvs/prettier-plugin-sort-imports`, класи Tailwind — `prettier-plugin-tailwindcss`, він останній у `plugins`); `.prettierrc` у воркспейсах не заводимо.
-- Скрипти з кореня: `bun run lint`, `lint:fix`, `format`, `format:check`; `typecheck` і `build` — для обох воркспейсів, `test` — тільки бекенд; `dev:web` — фронтенд, `api:types` — типи фронтенду з `backend/openapi.json`.
+- Скрипти з кореня: `bun run lint`, `lint:fix`, `format`, `format:check`; `typecheck` і `build` — для обох воркспейсів, `test` — тільки бекенд; `dev:web` — фронтенд, `storybook` / `build-storybook` — вітрина компонентів, `api:types` — типи фронтенду з `backend/openapi.json`.
 - Попередження лінтера вважаються помилками: `bun run lint` із ними падає.
 - `.vscode/` — у git: рекомендовані розширення (oxc, Prettier, Tailwind CSS), форматування й автовиправлення при збереженні.
 

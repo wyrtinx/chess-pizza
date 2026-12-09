@@ -16,6 +16,8 @@
     "openapi": "bun run --filter backend openapi",
     "api:types": "bun run --filter frontend api:types",
     "dev:web": "bun run --filter frontend dev",
+    "storybook": "bun run --filter frontend storybook",
+    "build-storybook": "bun run --filter frontend build-storybook",
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down"
   },
