@@ -4,6 +4,7 @@ export const en = {
     pageTitle: '{page} — Chess Pizza',
     loading: 'Loading',
     logoLabel: 'Chess Pizza — home',
+    photo: 'photo',
   },
   menu: {
     title: 'Menu',
