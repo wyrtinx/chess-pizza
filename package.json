@@ -15,6 +15,7 @@
     "build": "bun run --filter '*' build",
     "openapi": "bun run --filter backend openapi",
     "api:types": "bun run --filter frontend api:types",
+    "icons": "bun run --filter frontend icons",
     "dev:web": "bun run --filter frontend dev",
     "storybook": "bun run --filter frontend storybook",
     "build-storybook": "bun run --filter frontend build-storybook",

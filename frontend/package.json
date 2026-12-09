@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "api:types": "openapi-typescript ../backend/openapi.json -o src/shared/api/schema.d.ts",
+    "icons": "bun scripts/build-icons.ts",
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build -o storybook-static"
   },

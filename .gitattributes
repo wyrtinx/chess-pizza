@@ -4,3 +4,5 @@
 bun.lock linguist-generated=true
 backend/openapi.json linguist-generated=true
 frontend/src/shared/api/schema.d.ts linguist-generated=true
+frontend/src/shared/assets/icons/tsx/** linguist-generated=true
+frontend/src/shared/assets/icons/index.ts linguist-generated=true

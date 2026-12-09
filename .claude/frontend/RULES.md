@@ -152,8 +152,11 @@ features/cart/
 - Решта інтерактивного (select «Коли», сортування, Segmented, тости) — за патернами **WAI-ARIA APG**: ролі, `aria-*`, клавіатура, фокус.
 - Компоненти, варіанти й props — як у Figma: назви компонентів і рядок «У коді: props …» з опису на дошці компонента.
 - **Іконки** — SVG зі сторінки Icons у Figma (45 іконок у стилі Lucide):
-  - `src/shared/assets/icons/svg/` — вихідні SVG, вивантажені з Figma через MCP; `tsx/` — по компоненту на іконку (`ShoppingBagIcon.tsx`); `index.ts` — barrel. Усе в `tsx/` і `index.ts` генерує `frontend/scripts/build-icons.ts` (`bun run icons`), руками не правимо.
-  - Один `viewBox 24` на іконку (у Figma товщина контуру масштабується з розміром), prop `size` — 16 / 20 / 24; колір — `currentColor`; за замовчуванням `aria-hidden`.
+  - `src/shared/assets/icons/svg/` — вихідні SVG (варіант `Size=24`), вивантажені з Figma через MCP без змін; `tsx/` — по компоненту на іконку; `index.ts` — barrel. Усе в `tsx/` і `index.ts` генерує `frontend/scripts/build-icons.ts` (`bun run icons`), руками не правимо. Повторний запуск нічого не змінює.
+  - Імена — з Figma: `Icon/userPlus` → `svg/user-plus.svg` → `UserPlusIcon`.
+  - `IconBase/IconBase.tsx` (пишемо руками) — спільний `<svg>`: `viewBox 0 0 24 24`, контур `currentColor` товщиною 2.5, `round`, `shrink-0`. У Figma товщина масштабується з розміром (2.5 / 2.08 / 1.67), тож один `viewBox 24` дає всі три варіанти. Скрипт падає, якщо SVG має інший `viewBox`, заливку чи іншу товщину.
+  - API: `<SearchIcon size={20} className="text-icon-muted" />`; `size` — **числом** 16 / 20 / 24 (як у Figma), за замовчуванням 24; решта props — від `<svg>`. Іконки **завжди декоративні** (`aria-hidden`, `focusable="false"`): підпис дає кнопка чи текст поруч.
+  - Нова іконка: додати набір `Icon/<name>` у Figma → вивантажити `Size=24` у `svg/` → `bun run icons`.
 - **Storybook** — у кожного компонента `shared/ui` поруч лежить `Component.stories.tsx` з усіма варіантами й станами з дошки Figma; новий компонент без story не вважається готовим.
   - Формат — **CSF 4** (фабрики): `import preview from '#.storybook/preview'`, `const meta = preview.meta({ component })`, `export const Primary = meta.story({ … })`; без `default export`. Аліас `#.storybook/preview` — у `imports` з `frontend/package.json`.
   - Конфіг — `frontend/.storybook/`: фон за замовчуванням `bg/page`, ширини 375 / 768 / 1440, перемикач мови на панелі, аддони Docs і Accessibility (axe). Порушення з вкладки Accessibility виправляємо так само, як помилки лінтера.
