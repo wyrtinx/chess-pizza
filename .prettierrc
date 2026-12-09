@@ -21,6 +21,6 @@
     "",
     "^[./]"
   ],
-  "tailwindStylesheet": "./frontend/src/index.css",
+  "tailwindStylesheet": "./frontend/src/app/styles/index.css",
   "tailwindFunctions": ["cn"]
 }
