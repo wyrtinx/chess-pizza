@@ -4,6 +4,9 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.oxc": "explicit"
   },
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
   "[prisma]": {
     "editor.defaultFormatter": "Prisma.prisma"
   }
