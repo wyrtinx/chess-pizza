@@ -7,6 +7,8 @@
 # Залежності й результати збирання
 node_modules/
 dist/
+storybook-static/
+*storybook.log
 coverage/
 *.tsbuildinfo
 

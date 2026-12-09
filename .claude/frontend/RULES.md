@@ -150,6 +150,8 @@ features/cart/
   - `src/shared/assets/icons/svg/` — вихідні SVG, вивантажені з Figma через MCP; `tsx/` — по компоненту на іконку (`ShoppingBagIcon.tsx`); `index.ts` — barrel. Усе в `tsx/` і `index.ts` генерує `frontend/scripts/build-icons.ts` (`bun run icons`), руками не правимо.
   - Один `viewBox 24` на іконку (у Figma товщина контуру масштабується з розміром), prop `size` — 16 / 20 / 24; колір — `currentColor`; за замовчуванням `aria-hidden`.
 - **Storybook** — у кожного компонента `shared/ui` поруч лежить `Component.stories.tsx` з усіма варіантами й станами з дошки Figma; новий компонент без story не вважається готовим.
+  - Формат — **CSF 4** (фабрики): `import preview from '#.storybook/preview'`, `const meta = preview.meta({ component })`, `export const Primary = meta.story({ … })`; без `default export`. Аліас `#.storybook/preview` — у `imports` з `frontend/package.json`.
+  - Конфіг — `frontend/.storybook/`: фон за замовчуванням `bg/page`, ширини 375 / 768 / 1440, перемикач мови на панелі, аддони Docs і Accessibility (axe). Порушення з вкладки Accessibility виправляємо так само, як помилки лінтера.
 - Фото товарів — `<img>` з `object-fit: cover`, `loading="lazy"`, фолбек — штриховка `Stripes`, як у Figma.
 
 ---
@@ -188,7 +190,7 @@ features/cart/
 
 - TypeScript `strict` + `noUncheckedIndexedAccess`. **Ніякого `any`** — `unknown` і звуження типу.
 - Oxlint (плагіни `react`, `jsx-a11y`) + Prettier, запуск із кореня. Попередження — теж помилка.
-- Лише функціональні компоненти й **іменовані експорти**; `default export` — тільки там, де його вимагає інструмент (`vite.config.ts`, конфіги Storybook, `meta` у `*.stories.tsx`).
+- Лише функціональні компоненти й **іменовані експорти**; `default export` — тільки там, де його вимагає інструмент (`vite.config.ts`, `.storybook/main.ts` і `preview.tsx`).
 - Без `console`.
 - Імпорти сортує Prettier. CSS-імпорти — **останніми** у файлі: імпорт без змінних (`import './x.css'`) плагін не переносить, він ділить список на частини.
 - Код, імена й коментарі — англійською. **Коментарів — мінімум**, лише де без них незрозуміло, одним рядком.
