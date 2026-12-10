@@ -141,7 +141,12 @@ export function Button({
   const classes = (state: string | false) =>
     cn(
       'inline-flex items-center justify-center rounded-md whitespace-nowrap outline-none focus-visible:shadow-focus-ring',
-      hideLabel ? sizeStyle.iconOnly : sizeStyle.withLabel,
+      hideLabel ?
+        cn(
+          'relative after:absolute after:top-1/2 after:left-1/2 after:size-touch after:-translate-x-1/2 after:-translate-y-1/2',
+          sizeStyle.iconOnly,
+        )
+      : sizeStyle.withLabel,
       variantStyle.base,
       state,
       full && 'w-full',
