@@ -13,7 +13,6 @@ export interface SearchFieldProps extends Omit<
   onClear: () => void;
 }
 
-// className goes to the wrapper (layout); every other prop goes to the <input>
 export function SearchField({
   value,
   onChange,
@@ -64,7 +63,7 @@ export function SearchField({
           type="button"
           onClick={handleClear}
           aria-label={t('common.clearSearch')}
-          className="relative flex shrink-0 cursor-pointer rounded-full text-icon-muted outline-none after:absolute after:-inset-12 focus-visible:shadow-focus-ring"
+          className="relative flex shrink-0 rounded-full text-icon-muted outline-none after:absolute after:-inset-12 focus-visible:shadow-focus-ring"
         >
           <XIcon size={20} />
         </button>
