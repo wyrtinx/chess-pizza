@@ -11,12 +11,11 @@ export interface PaymentOptionProps extends Omit<
   hint?: string;
 }
 
-// className goes to the <label>; every other prop goes to the radio <input>
 export function PaymentOption({ title, hint, className, ...props }: PaymentOptionProps) {
   return (
     <label
       className={cn(
-        'flex items-center gap-12 rounded-md border border-control bg-field p-16 has-checked:border-accent has-checked:bg-accent-tint has-focus-visible:shadow-focus-ring has-enabled:not-has-checked:hover:border-strong has-disabled:cursor-not-allowed has-disabled:opacity-45',
+        'flex items-center gap-12 rounded-md border border-control bg-field p-16 has-checked:border-accent has-checked:bg-accent-tint has-focus-visible:shadow-focus-ring has-enabled:cursor-pointer has-enabled:not-has-checked:hover:border-strong has-disabled:cursor-not-allowed has-disabled:opacity-45',
         className,
       )}
     >
