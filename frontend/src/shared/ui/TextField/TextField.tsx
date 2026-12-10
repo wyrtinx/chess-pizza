@@ -30,7 +30,6 @@ export type TextFieldProps = TextFieldInputProps | TextFieldTextareaProps;
 const CONTROL_CLASSES =
   'peer min-w-0 flex-1 bg-transparent text-body-m text-primary outline-none placeholder:text-muted disabled:cursor-not-allowed';
 
-// className goes to the wrapper (layout); every other prop goes to the <input> / <textarea>
 export function TextField({
   label,
   helper,
@@ -113,15 +112,13 @@ export function TextField({
           {...inputProps}
         />
         {isPassword && (
-          // The ::after layer widens the 20 px icon to a 44 px touch target
           <button
             type="button"
             aria-label={t(passwordVisible ? 'common.hidePassword' : 'common.showPassword')}
-            aria-pressed={passwordVisible}
             aria-controls={fieldId}
             disabled={disabled}
             onClick={() => setPasswordVisible((visible) => !visible)}
-            className="relative flex shrink-0 cursor-pointer rounded-sm text-icon-muted outline-none after:absolute after:-inset-12 focus-visible:shadow-focus-ring disabled:cursor-not-allowed"
+            className="relative flex shrink-0 rounded-sm text-icon-muted outline-none after:absolute after:-inset-12 focus-visible:shadow-focus-ring disabled:cursor-not-allowed"
           >
             {passwordVisible ?
               <EyeOffIcon size={20} />
