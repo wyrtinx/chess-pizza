@@ -11,7 +11,14 @@ export {
   type ProductImageProps,
   type ProductImageRatio,
 } from './ProductImage/ProductImage';
+export {
+  QtyStepper,
+  type QtyStepperProps,
+  type QtyStepperSize,
+  type QtyStepperTone,
+} from './QtyStepper/QtyStepper';
 export { Radio, type RadioProps } from './Radio/Radio';
+export { SearchField, type SearchFieldProps } from './SearchField/SearchField';
 export {
   Segmented,
   type SegmentedOption,
@@ -28,4 +35,5 @@ export {
 } from './Skeleton/Skeleton';
 export { Spinner, type SpinnerProps, type SpinnerSize, type SpinnerTone } from './Spinner/Spinner';
 export { Stripes, type StripesProps } from './Stripes/Stripes';
+export { SummaryRow, type SummaryRowKind, type SummaryRowProps } from './SummaryRow/SummaryRow';
 export { Tag, type TagProps, type TagSize, type TagTone } from './Tag/Tag';

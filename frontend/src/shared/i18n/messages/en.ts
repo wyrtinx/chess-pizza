@@ -5,6 +5,10 @@ export const en = {
     loading: 'Loading',
     logoLabel: 'Chess Pizza — home',
     photo: 'photo',
+    search: 'Search',
+    clearSearch: 'Clear search',
+    decreaseQuantity: 'Decrease quantity',
+    increaseQuantity: 'Increase quantity',
   },
   menu: {
     title: 'Menu',

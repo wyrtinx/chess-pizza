@@ -164,6 +164,8 @@
   --size-control-lg: 44px;
   --size-radio: 18px;
   --size-nav-underline: 3px;
+  --size-qty-btn-sm: 22px;
+  --size-qty-btn-md: 26px;
 
   /* Layout: Mobile */
   --layout-page-gutter: 16px;

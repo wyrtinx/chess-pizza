@@ -45,6 +45,8 @@ const twMerge = extendTailwindMerge({
         'logo-lg',
         'radio',
         'nav-underline',
+        'qty-btn-sm',
+        'qty-btn-md',
         (value: string) => value.startsWith('control-'),
       ],
       shadow: [
