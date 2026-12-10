@@ -79,6 +79,7 @@
   --background-color-counter-on-accent: var(--color-bg-counter-on-accent);
   --background-color-placeholder: var(--color-bg-placeholder);
   --background-color-placeholder-stripe: var(--color-bg-placeholder-stripe);
+  --background-color-border-subtle: var(--color-border-subtle);
 
   /* text/* → text-primary, text-muted … */
   --text-color-primary: var(--color-text-primary);
@@ -116,6 +117,7 @@
   --border-color-strong: var(--color-border-strong);
   --border-color-focus: var(--color-border-focus);
   --border-color-accent: var(--color-border-accent);
+  --border-color-accent-hover: var(--color-bg-accent-hover);
   --border-color-danger: var(--color-border-danger);
   --border-color-danger-soft: var(--color-border-danger-soft);
   --border-color-success: var(--color-border-success);
@@ -191,6 +193,8 @@
   --spacing-control-sm: var(--size-control-sm);
   --spacing-control-md: var(--size-control-md);
   --spacing-control-lg: var(--size-control-lg);
+  --spacing-radio: var(--size-radio);
+  --spacing-nav-underline: var(--size-nav-underline);
 
   /* Text styles: font-size, line-height, letter-spacing, weight */
   --text-display: var(--type-display);
