@@ -62,6 +62,7 @@ function Interactive({ value: initialValue, onChange, ...props }: SelectFieldPro
 const meta = preview.meta({
   title: 'Molecules/SelectField',
   component: SelectField,
+  parameters: { layout: 'padded' },
   args: {
     label: 'піцерія',
     options: PIZZERIAS,
@@ -95,7 +96,6 @@ const meta = preview.meta({
 export const Default = meta.story({});
 
 export const Variants = meta.story({
-  parameters: { layout: 'padded' },
   render: () => (
     <div className="flex flex-col gap-32">
       {SIZES.map((size) => (
