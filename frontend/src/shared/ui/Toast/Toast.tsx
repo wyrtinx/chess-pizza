@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -9,6 +8,7 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from 'react';
+import { createPortal } from 'react-dom';
 
 import { AlertCircleIcon, CheckIcon, InfoIcon, XIcon, type IconProps } from '../../assets/icons';
 import { useT } from '../../i18n';
@@ -31,15 +31,19 @@ const toneClasses = {
   info: { badge: 'bg-accent-tint', icon: InfoIcon, iconColor: 'text-icon-accent' },
 } satisfies Record<ToastTone, { badge: string; icon: ComponentType<IconProps>; iconColor: string }>;
 
+const CARD_CLASSES = 'flex items-center gap-12 rounded-md bg-inverse px-16 py-12 shadow-l';
+
 const AUTO_CLOSE_MS = 4000;
 const MAX_VISIBLE = 3;
 
-export function Toast({ tone = 'success', message, onClose, className, ...props }: ToastProps) {
+type ToastContentProps = Pick<ToastProps, 'message' | 'onClose'> & { tone: ToastTone };
+
+function ToastContent({ tone, message, onClose }: ToastContentProps) {
   const t = useT();
   const style = toneClasses[tone];
   const Icon = style.icon;
 
-  const content = (
+  return (
     <>
       <span
         className={cn(
@@ -65,17 +69,37 @@ export function Toast({ tone = 'success', message, onClose, className, ...props 
       )}
     </>
   );
+}
 
-  const classes = cn(
-    'flex items-center gap-12 rounded-md bg-inverse px-16 py-12 shadow-l',
-    className,
+function ToastCard({ tone = 'success', message, onClose, className, ...props }: ToastProps) {
+  return (
+    <div
+      className={cn(CARD_CLASSES, className)}
+      {...props}
+    >
+      <ToastContent
+        tone={tone}
+        message={message}
+        onClose={onClose}
+      />
+    </div>
+  );
+}
+
+export function Toast({ tone = 'success', message, onClose, className, ...props }: ToastProps) {
+  const content = (
+    <ToastContent
+      tone={tone}
+      message={message}
+      onClose={onClose}
+    />
   );
 
   if (tone === 'error') {
     return (
       <div
         role="alert"
-        className={classes}
+        className={cn(CARD_CLASSES, className)}
         {...props}
       >
         {content}
@@ -85,7 +109,7 @@ export function Toast({ tone = 'success', message, onClose, className, ...props 
 
   return (
     <output
-      className={classes}
+      className={cn(CARD_CLASSES, className)}
       {...props}
     >
       {content}
@@ -98,9 +122,34 @@ interface QueuedToast extends ToastOptions {
   closing: boolean;
 }
 
+function findTopModalDialog() {
+  return [...document.querySelectorAll('dialog')].findLast((d) => d.matches(':modal')) ?? null;
+}
+
+function useTopModalDialog() {
+  const [dialog, setDialog] = useState<HTMLDialogElement | null>(null);
+
+  useEffect(() => {
+    const update = () => setDialog(findTopModalDialog());
+    update();
+
+    const observer = new MutationObserver(update);
+    // childList: a dialog removed from the DOM while still open never loses its open attribute here
+    observer.observe(document.body, {
+      subtree: true,
+      childList: true,
+      attributeFilter: ['open'],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  return dialog;
+}
+
 export function ToastProvider({ children }: ToastProviderProps) {
   const [toasts, setToasts] = useState<QueuedToast[]>([]);
   const nextId = useRef(0);
+  const container = useTopModalDialog();
 
   const show = useCallback((options: ToastOptions) => {
     nextId.current += 1;
@@ -120,44 +169,35 @@ export function ToastProvider({ children }: ToastProviderProps) {
 
   const api = useMemo(() => ({ show }), [show]);
 
-  const regionRef = useRef<HTMLDivElement>(null);
-  const shownId = useRef(0);
-  const lastId = toasts.at(-1)?.id;
+  const announce = (isError: boolean) =>
+    toasts
+      .filter((toast) => (toast.tone === 'error') === isError)
+      .map((toast) => <span key={toast.id}>{toast.message}</span>);
 
-  // Re-showing the popover puts it above a <dialog> opened with showModal() after it
-  useLayoutEffect(() => {
-    const region = regionRef.current;
-    if (!region?.isConnected) return;
-    const isOpen = region.matches(':popover-open');
-
-    if (lastId === undefined) {
-      if (isOpen) region.hidePopover();
-      return;
-    }
-    if (isOpen && lastId === shownId.current) return;
-
-    shownId.current = lastId;
-    if (isOpen) region.hidePopover();
-    region.showPopover();
-  }, [lastId]);
+  const region = (
+    <div className="pointer-events-none fixed inset-x-gutter bottom-24 z-50 flex flex-col gap-8 sm:items-center">
+      <output className="sr-only">{announce(false)}</output>
+      <div
+        role="alert"
+        className="sr-only"
+      >
+        {announce(true)}
+      </div>
+      {toasts.map((toast) => (
+        <ToastItem
+          key={toast.id}
+          toast={toast}
+          onClose={close}
+          onExited={remove}
+        />
+      ))}
+    </div>
+  );
 
   return (
     <ToastContext value={api}>
       {children}
-      <div
-        ref={regionRef}
-        popover="manual"
-        className="pointer-events-none fixed inset-x-gutter top-auto bottom-24 m-0 flex h-auto w-auto flex-col items-stretch gap-8 overflow-visible border-0 bg-transparent p-0 not-open:hidden sm:items-center"
-      >
-        {toasts.map((toast) => (
-          <ToastItem
-            key={toast.id}
-            toast={toast}
-            onClose={close}
-            onExited={remove}
-          />
-        ))}
-      </div>
+      {createPortal(region, container ?? document.body)}
     </ToastContext>
   );
 }
@@ -180,7 +220,7 @@ function ToastItem({ toast, onClose, onExited }: ToastItemProps) {
   }, [id, autoClose, onClose]);
 
   return (
-    <Toast
+    <ToastCard
       tone={tone}
       message={message}
       onClose={tone === 'error' ? () => onClose(id) : undefined}
