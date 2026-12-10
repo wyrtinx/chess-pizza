@@ -3,6 +3,7 @@ export const en = {
     siteName: 'Chess Pizza',
     pageTitle: '{page} — Chess Pizza',
     loading: 'Loading',
+    close: 'Close',
     logoLabel: 'Chess Pizza — home',
     photo: 'photo',
     showPassword: 'Show password',
