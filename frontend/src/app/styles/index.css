@@ -308,12 +308,22 @@
   );
 }
 
+/* Below or above while the menu fits whole; a long list scrolls below if 4 field heights fit, otherwise above */
+@position-try --anchored-below-scroll {
+  min-height: calc(anchor-size(height) * 4);
+  max-height: calc(100% - var(--space-16));
+}
+
+@position-try --anchored-above-scroll {
+  position-area: top span-right;
+  margin: 0 0 var(--space-8);
+  max-height: calc(100% - var(--space-16));
+}
+
 @utility anchored-below {
   position-area: bottom span-right;
-  position-try-order: most-height;
-  position-try-fallbacks: flip-block;
+  position-try-fallbacks: flip-block, --anchored-below-scroll, --anchored-above-scroll;
   width: anchor-size(width);
-  max-height: calc(100% - var(--space-16));
 }
 
 @utility search-cancel-hidden {
