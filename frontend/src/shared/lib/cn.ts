@@ -43,6 +43,7 @@ const twMerge = extendTailwindMerge({
         'counter-sm',
         'logo-sm',
         'logo-lg',
+        'nav-underline',
         (value: string) => value.startsWith('control-'),
       ],
       shadow: [
