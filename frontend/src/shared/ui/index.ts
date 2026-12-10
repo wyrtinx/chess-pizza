@@ -10,6 +10,12 @@ export {
   type ProductImageProps,
   type ProductImageRatio,
 } from './ProductImage/ProductImage';
+export {
+  QtyStepper,
+  type QtyStepperProps,
+  type QtyStepperSize,
+  type QtyStepperTone,
+} from './QtyStepper/QtyStepper';
 export { Radio, type RadioProps } from './Radio/Radio';
 export {
   Segmented,
