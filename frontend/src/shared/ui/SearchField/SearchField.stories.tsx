@@ -8,8 +8,10 @@ import { SearchField, type SearchFieldProps } from './SearchField';
 const PLACEHOLDER = 'Пошук за назвою або складом';
 
 const STATES = [
-  { id: 'empty', value: '' },
-  { id: 'filled', value: 'маргарита' },
+  { id: 'empty', value: '', disabled: false },
+  { id: 'filled', value: 'маргарита', disabled: false },
+  { id: 'disabled', value: '', disabled: true },
+  { id: 'disabled-filled', value: 'маргарита', disabled: true },
 ] as const;
 
 function Interactive({ value: initialValue, onChange, onClear, ...props }: SearchFieldProps) {
@@ -40,10 +42,12 @@ const meta = preview.meta({
     placeholder: PLACEHOLDER,
     onChange: fn(),
     onClear: fn(),
+    disabled: false,
   },
   argTypes: {
     value: { control: 'text' },
     placeholder: { control: 'text' },
+    disabled: { control: 'boolean' },
   },
   render: (args) => (
     <Interactive
@@ -58,10 +62,11 @@ export const Default = meta.story({});
 export const Variants = meta.story({
   render: () => (
     <div className="flex flex-col gap-24">
-      {STATES.map(({ id, value }) => (
+      {STATES.map(({ id, value, disabled }) => (
         <Interactive
           key={id}
           value={value}
+          disabled={disabled}
           placeholder={PLACEHOLDER}
           onChange={fn()}
           onClear={fn()}
