@@ -5,6 +5,8 @@ export const en = {
     loading: 'Loading',
     logoLabel: 'Chess Pizza — home',
     photo: 'photo',
+    showPassword: 'Show password',
+    hidePassword: 'Hide password',
   },
   menu: {
     title: 'Menu',
