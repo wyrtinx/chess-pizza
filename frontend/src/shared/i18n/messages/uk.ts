@@ -9,6 +9,8 @@ export const uk: Messages = {
     photo: 'фото',
     search: 'Пошук',
     clearSearch: 'Очистити пошук',
+    decreaseQuantity: 'Зменшити кількість',
+    increaseQuantity: 'Збільшити кількість',
   },
   menu: {
     title: 'Меню',

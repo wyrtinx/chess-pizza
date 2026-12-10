@@ -7,6 +7,8 @@ export const en = {
     photo: 'photo',
     search: 'Search',
     clearSearch: 'Clear search',
+    decreaseQuantity: 'Decrease quantity',
+    increaseQuantity: 'Increase quantity',
   },
   menu: {
     title: 'Menu',
