@@ -58,7 +58,7 @@ export function EmptyState({
       {size === 'lg' && illustration && (
         <div
           aria-hidden
-          className="size-empty-illustration grid shrink-0 grid-cols-2 grid-rows-2 overflow-hidden rounded-full bg-surface"
+          className="grid size-empty-illustration shrink-0 grid-cols-2 grid-rows-2 overflow-hidden rounded-full bg-surface"
         >
           <span className="bg-surface-2" />
           <span className="col-start-2 row-start-2 bg-surface-2" />
