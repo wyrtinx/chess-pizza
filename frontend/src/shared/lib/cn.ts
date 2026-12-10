@@ -6,6 +6,9 @@ const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
       'bg-image': ['bg-stripes'],
+      duration: [{ duration: ['modal-in', 'sheet-in', 'dialog-out'] }],
+      scale: [{ scale: ['modal-from'] }],
+      'translate-x': [{ 'translate-x': ['panel-hidden'] }],
     },
     theme: {
       font: ['body', 'heading'],
@@ -48,6 +51,12 @@ const twMerge = extendTailwindMerge({
         'textarea',
         'empty-illustration',
         'status-dot',
+        'modal-sm',
+        'modal-md',
+        'modal-lg',
+        'dialog-panel',
+        'grabber',
+        'grabber-offset',
         'qty-btn-sm',
         'qty-btn-md',
         (value: string) => value.startsWith('control-'),

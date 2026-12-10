@@ -167,6 +167,12 @@
   --size-textarea: 96px;
   --size-empty-illustration: 96px;
   --size-status-dot: 7px;
+  --size-modal-sm: 400px;
+  --size-modal-md: 520px;
+  --size-modal-lg: 760px;
+  --size-dialog-panel: 410px;
+  --size-grabber: 36px;
+  --size-grabber-offset: 6px;
   --size-qty-btn-sm: 22px;
   --size-qty-btn-md: 26px;
 
