@@ -51,7 +51,7 @@ function QtyButton({ icon: Icon, label, size, disabled, onClick }: QtyButtonProp
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-icon-default outline-none after:absolute after:top-1/2 after:left-1/2 after:size-touch after:-translate-x-1/2 after:-translate-y-1/2 focus-visible:shadow-focus-ring enabled:hover:bg-hover disabled:cursor-not-allowed disabled:opacity-45',
+        'relative inline-flex shrink-0 items-center justify-center rounded-sm text-icon-default outline-none after:absolute after:top-1/2 after:left-1/2 after:size-touch after:-translate-x-1/2 after:-translate-y-1/2 focus-visible:shadow-focus-ring enabled:hover:bg-hover disabled:cursor-not-allowed disabled:opacity-45',
         sizeClasses[size].button,
       )}
     >
