@@ -42,7 +42,6 @@ export function NavLink({ href, label, end = false, className, ...props }: NavLi
               {label}
             </span>
           </span>
-          {/* 3 px underline as a top border: no 3 px spacing token; border/accent = bg/accent */}
           <span
             className={cn(
               'h-0 rounded-full border-t-3',
