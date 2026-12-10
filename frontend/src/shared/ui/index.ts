@@ -1,3 +1,4 @@
+export { Alert, type AlertAction, type AlertProps, type AlertTone } from './Alert/Alert';
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './Button/Button';
 export { ChoiceChip, type ChoiceChipProps } from './ChoiceChip/ChoiceChip';
 export { Counter, type CounterProps, type CounterSize, type CounterTone } from './Counter/Counter';
