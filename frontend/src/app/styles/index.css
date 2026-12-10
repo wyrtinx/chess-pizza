@@ -122,6 +122,12 @@
   --border-color-inverse: var(--color-border-inverse);
   --outline-color-focus: var(--color-border-focus);
 
+  /* border/* as 1px inner strokes → inset-ring-strong … */
+  --ring-color-strong: var(--color-border-strong);
+  --ring-color-control: var(--color-border-control);
+  --ring-color-success: var(--color-border-success);
+  --ring-color-danger-soft: var(--color-border-danger-soft);
+
   /* Spacing: space/*, layout/*, control/* */
   --spacing-0: 0px;
   --spacing-px: 1px;
@@ -181,6 +187,10 @@
   --spacing-counter-sm: var(--size-counter-sm);
   --spacing-logo-sm: var(--size-logo-sm);
   --spacing-logo-lg: var(--size-logo-lg);
+  --spacing-control-xs: var(--size-control-xs);
+  --spacing-control-sm: var(--size-control-sm);
+  --spacing-control-md: var(--size-control-md);
+  --spacing-control-lg: var(--size-control-lg);
 
   /* Text styles: font-size, line-height, letter-spacing, weight */
   --text-display: var(--type-display);

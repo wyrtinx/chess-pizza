@@ -1,3 +1,4 @@
+export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './Button/Button';
 export { Counter, type CounterProps, type CounterSize, type CounterTone } from './Counter/Counter';
 export { Divider, type DividerOrientation, type DividerProps } from './Divider/Divider';
 export { Link, type LinkProps, type LinkSize } from './Link/Link';
