@@ -9,6 +9,7 @@ export {
   type ProductImageProps,
   type ProductImageRatio,
 } from './ProductImage/ProductImage';
+export { Radio, type RadioProps } from './Radio/Radio';
 export {
   Segmented,
   type SegmentedOption,

@@ -117,6 +117,7 @@
   --border-color-strong: var(--color-border-strong);
   --border-color-focus: var(--color-border-focus);
   --border-color-accent: var(--color-border-accent);
+  --border-color-accent-hover: var(--color-bg-accent-hover);
   --border-color-danger: var(--color-border-danger);
   --border-color-danger-soft: var(--color-border-danger-soft);
   --border-color-success: var(--color-border-success);
@@ -182,6 +183,7 @@
   --spacing-counter-sm: var(--size-counter-sm);
   --spacing-logo-sm: var(--size-logo-sm);
   --spacing-logo-lg: var(--size-logo-lg);
+  --spacing-radio: var(--size-radio);
   --spacing-nav-underline: var(--size-nav-underline);
 
   /* Text styles: font-size, line-height, letter-spacing, weight */
