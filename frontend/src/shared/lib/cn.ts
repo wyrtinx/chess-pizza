@@ -6,6 +6,9 @@ const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
       'bg-image': ['bg-stripes'],
+      duration: [{ duration: ['modal-in', 'sheet-in', 'dialog-out'] }],
+      scale: [{ scale: ['modal-from'] }],
+      'translate-x': [{ 'translate-x': ['panel-hidden'] }],
     },
     theme: {
       font: ['body', 'heading'],

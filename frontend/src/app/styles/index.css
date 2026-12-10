@@ -35,6 +35,11 @@
   --animate-toast-in: toast-in 180ms ease-out;
   --animate-toast-out: toast-out 140ms ease-in forwards;
 
+  --transition-duration-modal-in: 200ms;
+  --transition-duration-sheet-in: 220ms;
+  --transition-duration-dialog-out: 180ms;
+  --scale-modal-from: 98.5%;
+
   @keyframes skeleton {
     0%,
     100% {
@@ -96,6 +101,7 @@
   --background-color-placeholder: var(--color-bg-placeholder);
   --background-color-placeholder-stripe: var(--color-bg-placeholder-stripe);
   --background-color-border-subtle: var(--color-border-subtle);
+  --background-color-border-control: var(--color-border-control);
 
   /* text/* → text-primary, text-muted … */
   --text-color-primary: var(--color-text-primary);
@@ -216,6 +222,7 @@
   --spacing-status-dot: var(--size-status-dot);
   --spacing-qty-btn-sm: var(--size-qty-btn-sm);
   --spacing-qty-btn-md: var(--size-qty-btn-md);
+  --translate-panel-hidden: calc(100% + var(--space-16));
 
   /* Text styles: font-size, line-height, letter-spacing, weight */
   --text-display: var(--type-display);
