@@ -79,6 +79,7 @@
   --background-color-counter-on-accent: var(--color-bg-counter-on-accent);
   --background-color-placeholder: var(--color-bg-placeholder);
   --background-color-placeholder-stripe: var(--color-bg-placeholder-stripe);
+  --background-color-border-subtle: var(--color-border-subtle);
 
   /* text/* → text-primary, text-muted … */
   --text-color-primary: var(--color-text-primary);
@@ -183,6 +184,7 @@
   --spacing-logo-sm: var(--size-logo-sm);
   --spacing-logo-lg: var(--size-logo-lg);
   --spacing-radio: var(--size-radio);
+  --spacing-nav-underline: var(--size-nav-underline);
 
   /* Text styles: font-size, line-height, letter-spacing, weight */
   --text-display: var(--type-display);
