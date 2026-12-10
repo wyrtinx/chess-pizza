@@ -50,12 +50,12 @@ export const Variants = meta.story({
           />
           <SummaryRow
             label="Доставка"
-            value="79 ₴"
+            value="0 ₴"
           />
           <SummaryRow
             kind="discount"
-            label="Бонуси"
-            value="−60 ₴"
+            label="Знижка самовивозу −5 %"
+            value="−27 ₴"
           />
         </dl>
         <Divider />
@@ -63,7 +63,7 @@ export const Variants = meta.story({
           <SummaryRow
             kind="total"
             label="Разом"
-            value="559 ₴"
+            value="513 ₴"
           />
         </dl>
       </div>
