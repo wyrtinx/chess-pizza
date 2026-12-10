@@ -3,9 +3,11 @@ import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib';
 
 export type EmptyStateSize = 'sm' | 'md' | 'lg';
+export type EmptyStateHeadingLevel = 'h2' | 'h3';
 
 export interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'title' | 'children'> {
   size?: EmptyStateSize;
+  headingLevel?: EmptyStateHeadingLevel;
   title: ReactNode;
   description?: ReactNode;
   action?: ReactNode;
@@ -39,6 +41,7 @@ const sizeClasses = {
 
 export function EmptyState({
   size = 'sm',
+  headingLevel: Heading = 'h2',
   title,
   description,
   action,
@@ -65,7 +68,7 @@ export function EmptyState({
         </div>
       )}
       <div className={cn('flex w-full flex-col', classes.text)}>
-        <h2 className={cn('font-heading text-primary', classes.title)}>{title}</h2>
+        <Heading className={cn('font-heading text-primary', classes.title)}>{title}</Heading>
         {Boolean(description) && (
           <p className={cn('text-secondary', classes.description)}>{description}</p>
         )}

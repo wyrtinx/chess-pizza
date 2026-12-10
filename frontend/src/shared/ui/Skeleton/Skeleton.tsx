@@ -25,8 +25,6 @@ const defaultRadius = {
   circle: 'full',
 } satisfies Record<SkeletonShape, SkeletonRadius>;
 
-const TEXT_HEIGHT = 14;
-
 export function Skeleton({
   shape,
   width,
@@ -42,10 +40,11 @@ export function Skeleton({
       className={cn(
         'animate-skeleton bg-surface-2',
         radiusClasses[radius],
+        shape === 'text' && height === undefined && 'h-skeleton-text',
         shape === 'circle' && height === undefined && 'aspect-square',
         className,
       )}
-      style={{ width, height: shape === 'text' ? (height ?? TEXT_HEIGHT) : height, ...style }}
+      style={{ width, height, ...style }}
       {...props}
     />
   );

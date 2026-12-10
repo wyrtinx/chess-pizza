@@ -14,6 +14,7 @@ export const uk: Messages = {
     clearSearch: 'Очистити пошук',
     decreaseQuantity: 'Зменшити кількість',
     increaseQuantity: 'Збільшити кількість',
+    quantity: 'Кількість',
   },
   menu: {
     title: 'Меню',

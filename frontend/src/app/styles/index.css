@@ -18,8 +18,6 @@
   --breakpoint-sm: 40rem;
   --breakpoint-lg: 64rem;
 
-  --container-content: 75rem;
-
   --radius-xs: 6px;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -33,12 +31,6 @@
   --animate-spinner: spin 900ms linear infinite;
   --animate-skeleton: skeleton 1.2s ease-in-out infinite;
   --animate-pop: pop 140ms ease-out;
-  @keyframes pop {
-    from {
-      opacity: 0;
-      transform: translateY(12px) scale(0.985);
-    }
-  }
   --animate-toast-in: toast-in 180ms ease-out;
   --animate-toast-out: toast-out 140ms ease-in forwards;
 
@@ -54,6 +46,13 @@
     }
     50% {
       opacity: 0.55;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-12)) scale(0.985);
     }
   }
 
@@ -73,7 +72,6 @@
 }
 
 @theme inline {
-  /* bg/* → bg-page, bg-accent-hover … */
   --background-color-page: var(--color-bg-page);
   --background-color-surface: var(--color-bg-surface);
   --background-color-surface-2: var(--color-bg-surface-2);
@@ -110,7 +108,6 @@
   --background-color-border-subtle: var(--color-border-subtle);
   --background-color-border-control: var(--color-border-control);
 
-  /* text/* → text-primary, text-muted … */
   --text-color-primary: var(--color-text-primary);
   --text-color-body: var(--color-text-body);
   --text-color-secondary: var(--color-text-secondary);
@@ -125,7 +122,6 @@
   --text-color-danger: var(--color-text-danger);
   --text-color-hit: var(--color-text-hit);
 
-  /* icon/* → text-icon-default … (іконки — currentColor) */
   --text-color-icon-default: var(--color-icon-default);
   --text-color-icon-muted: var(--color-icon-muted);
   --text-color-icon-on-accent: var(--color-icon-on-accent);
@@ -133,13 +129,11 @@
   --text-color-icon-success: var(--color-icon-success);
   --text-color-icon-danger: var(--color-icon-danger);
 
-  /* SVG strokes (Spinner) → stroke-accent, stroke-surface-2 … */
   --stroke-accent: var(--color-bg-accent);
   --stroke-surface-2: var(--color-bg-surface-2);
   --stroke-on-accent: var(--color-text-on-accent);
   --stroke-counter-on-accent: var(--color-bg-counter-on-accent);
 
-  /* border/* → border-control, divide-divider … */
   --border-color-control: var(--color-border-control);
   --border-color-subtle: var(--color-border-subtle);
   --border-color-divider: var(--color-border-divider);
@@ -153,13 +147,11 @@
   --border-color-inverse: var(--color-border-inverse);
   --outline-color-focus: var(--color-border-focus);
 
-  /* border/* as 1px inner strokes → inset-ring-strong … */
   --ring-color-strong: var(--color-border-strong);
   --ring-color-control: var(--color-border-control);
   --ring-color-success: var(--color-border-success);
   --ring-color-danger-soft: var(--color-border-danger-soft);
 
-  /* Spacing: space/*, layout/*, control/* */
   --spacing-0: 0px;
   --spacing-px: 1px;
   --spacing-2: var(--space-2);
@@ -235,9 +227,10 @@
   --spacing-grabber-offset: var(--size-grabber-offset);
   --spacing-qty-btn-sm: var(--size-qty-btn-sm);
   --spacing-qty-btn-md: var(--size-qty-btn-md);
+  --spacing-skeleton-text: var(--size-skeleton-text);
   --translate-panel-hidden: calc(100% + var(--space-16));
+  --container-content: var(--layout-content-max);
 
-  /* Text styles: font-size, line-height, letter-spacing, weight */
   --text-display: var(--type-display);
   --text-display--line-height: 1.04;
   --text-display--letter-spacing: -0.02em;
@@ -313,7 +306,6 @@
   --text-label-number--line-height: 1;
   --text-label-number--font-weight: 800;
 
-  /* Effects */
   --shadow-xs: 0 1px 2px 0 #2e2b2524;
   --shadow-s: 0 2px 8px 0 #2e2b2529;
   --shadow-m: 0 12px 32px 0 #2e2b2538;
@@ -324,7 +316,7 @@
     0 0 0 2px var(--color-bg-page), 0 0 0 4px var(--color-border-focus),
     0 0 10px 4px var(--color-effect-focus-glow);
   --shadow-focus-ring-inverse:
-    0 0 0 2px var(--color-bg-inverse), 0 0 0 4px var(--prim-sand-50),
+    0 0 0 2px var(--color-bg-inverse), 0 0 0 4px var(--color-text-on-accent),
     0 0 10px 4px var(--color-effect-focus-glow-inverse);
 }
 

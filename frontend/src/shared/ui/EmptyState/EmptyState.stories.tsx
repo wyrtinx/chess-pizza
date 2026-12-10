@@ -83,6 +83,7 @@ const meta = preview.meta({
     action: 'toMenu',
     secondaryAction: 'none',
     illustration: true,
+    headingLevel: 'h2',
   },
   argTypes: {
     size: { control: 'inline-radio', options: SIZES },
@@ -95,6 +96,7 @@ const meta = preview.meta({
       mapping: SECONDARY_ACTIONS,
     },
     illustration: { control: 'boolean' },
+    headingLevel: { control: 'inline-radio', options: ['h2', 'h3'] },
   },
   parameters: { layout: 'padded' },
 });

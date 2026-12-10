@@ -18,6 +18,7 @@ export function SearchField({
   onChange,
   onClear,
   className,
+  disabled = false,
   ref,
   ...props
 }: SearchFieldProps) {
@@ -41,7 +42,8 @@ export function SearchField({
   return (
     <div
       className={cn(
-        'relative flex w-full items-center gap-8 rounded-md border border-control bg-field px-16 hover:border-strong',
+        'relative flex w-full items-center gap-8 rounded-md border border-control bg-field px-16',
+        disabled ? 'opacity-45' : 'hover:border-strong',
         className,
       )}
     >
@@ -53,17 +55,19 @@ export function SearchField({
         ref={setInputRef}
         type="search"
         value={value}
+        disabled={disabled}
         onChange={(event) => onChange(event.target.value)}
         aria-label={t('common.search')}
-        className="peer min-w-0 flex-1 search-cancel-hidden bg-transparent py-12 text-body-s text-primary outline-none placeholder:text-muted"
+        className="peer min-w-0 flex-1 search-cancel-hidden bg-transparent py-12 text-body-s text-primary outline-none placeholder:text-muted disabled:cursor-not-allowed"
         {...props}
       />
       {value !== '' && (
         <button
           type="button"
+          disabled={disabled}
           onClick={handleClear}
           aria-label={t('common.clearSearch')}
-          className="relative flex shrink-0 rounded-full text-icon-muted outline-none after:absolute after:-inset-12 focus-visible:shadow-focus-ring"
+          className="relative flex shrink-0 rounded-full text-icon-muted outline-none after:absolute after:-inset-12 focus-visible:shadow-focus-ring disabled:cursor-not-allowed"
         >
           <XIcon size={20} />
         </button>

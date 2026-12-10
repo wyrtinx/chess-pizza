@@ -59,6 +59,7 @@ const twMerge = extendTailwindMerge({
         'grabber-offset',
         'qty-btn-sm',
         'qty-btn-md',
+        'skeleton-text',
         (value: string) => value.startsWith('control-'),
       ],
       shadow: [
@@ -72,6 +73,7 @@ const twMerge = extendTailwindMerge({
         'focus-ring-inverse',
       ],
       container: ['content'],
+      animate: ['spinner', 'skeleton', 'pop', 'toast-in', 'toast-out'],
     },
   },
 });

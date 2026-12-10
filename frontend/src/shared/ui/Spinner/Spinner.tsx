@@ -19,7 +19,6 @@ const toneClasses = {
 // Scales to the Figma stroke 2 / 2.5 / 3 at sizes 16 / 20 / 24
 const CIRCLE = { cx: 12, cy: 12, r: 10.5, strokeWidth: 3, fill: 'none' } as const;
 
-// <output> has the implicit role="status"
 export function Spinner({ size = 24, tone = 'accent', className, ...props }: SpinnerProps) {
   const t = useT();
   const colors = toneClasses[tone];

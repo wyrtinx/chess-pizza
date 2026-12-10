@@ -14,7 +14,6 @@ const orientationClasses = {
   vertical: 'h-auto self-stretch border-t-0 border-l',
 } satisfies Record<DividerOrientation, string>;
 
-// <hr> has the implicit role="separator"
 export function Divider({ orientation = 'horizontal', className, ...props }: DividerProps) {
   return (
     <hr
