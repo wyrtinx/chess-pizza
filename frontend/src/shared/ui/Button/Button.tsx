@@ -121,19 +121,18 @@ const sizeClasses = {
   { withLabel: string; iconOnly: string; icon: 16 | 20; iconOnlyIcon: 16 | 20 }
 >;
 
-export function Button(props: ButtonProps) {
-  const {
-    label,
-    variant = 'primary',
-    size = 'md',
-    icon: Icon,
-    iconRight: IconRight,
-    count,
-    full = false,
-    hideLabel = false,
-    className,
-    ...rest
-  } = props;
+export function Button({
+  label,
+  variant = 'primary',
+  size = 'md',
+  icon: Icon,
+  iconRight: IconRight,
+  count,
+  full = false,
+  hideLabel = false,
+  className,
+  ...rest
+}: ButtonProps) {
   const variantStyle = variantClasses[variant];
   const sizeStyle = sizeClasses[size];
   const iconSize = hideLabel ? sizeStyle.iconOnlyIcon : sizeStyle.icon;
