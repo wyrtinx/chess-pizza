@@ -59,6 +59,7 @@ const twMerge = extendTailwindMerge({
         'grabber-offset',
         'qty-btn-sm',
         'qty-btn-md',
+        'skeleton-text',
         (value: string) => value.startsWith('control-'),
       ],
       shadow: [

@@ -227,6 +227,7 @@
   --spacing-grabber-offset: var(--size-grabber-offset);
   --spacing-qty-btn-sm: var(--size-qty-btn-sm);
   --spacing-qty-btn-md: var(--size-qty-btn-md);
+  --spacing-skeleton-text: var(--size-skeleton-text);
   --translate-panel-hidden: calc(100% + var(--space-16));
   --container-content: var(--layout-content-max);
 
