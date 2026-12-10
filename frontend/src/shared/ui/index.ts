@@ -35,6 +35,7 @@ export {
   type SkeletonShape,
 } from './Skeleton/Skeleton';
 export { Spinner, type SpinnerProps, type SpinnerSize, type SpinnerTone } from './Spinner/Spinner';
+export { Stat, type StatProps } from './Stat/Stat';
 export { Stripes, type StripesProps } from './Stripes/Stripes';
 export { SummaryRow, type SummaryRowKind, type SummaryRowProps } from './SummaryRow/SummaryRow';
 export { Tag, type TagProps, type TagSize, type TagTone } from './Tag/Tag';
