@@ -72,6 +72,7 @@ const twMerge = extendTailwindMerge({
         'focus-ring-inverse',
       ],
       container: ['content'],
+      animate: ['spinner', 'skeleton', 'pop', 'toast-in', 'toast-out'],
     },
   },
 });
