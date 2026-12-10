@@ -14,6 +14,7 @@ const meta = preview.meta({
 });
 
 export const Default = meta.story({
+  parameters: { layout: 'padded' },
   decorators: [
     (Story) => (
       <div className="flex h-touch items-center">
