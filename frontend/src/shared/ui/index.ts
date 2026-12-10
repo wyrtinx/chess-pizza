@@ -1,7 +1,9 @@
+export { ChoiceChip, type ChoiceChipProps } from './ChoiceChip/ChoiceChip';
 export { Counter, type CounterProps, type CounterSize, type CounterTone } from './Counter/Counter';
 export { Divider, type DividerOrientation, type DividerProps } from './Divider/Divider';
 export { Link, type LinkProps, type LinkSize } from './Link/Link';
 export { Logo, type LogoProps, type LogoSize } from './Logo/Logo';
+export { NavLink, type NavLinkProps } from './NavLink/NavLink';
 export {
   ProductImage,
   type ProductImageProps,
