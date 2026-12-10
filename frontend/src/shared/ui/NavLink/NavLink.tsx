@@ -44,8 +44,8 @@ export function NavLink({ href, label, end = false, className, ...props }: NavLi
           </span>
           <span
             className={cn(
-              'h-0 rounded-full border-t-3',
-              isActive ? 'border-accent' : 'border-transparent group-hover:border-subtle',
+              'h-nav-underline rounded-full',
+              isActive ? 'bg-accent' : 'group-hover:bg-border-subtle',
             )}
           />
         </>
