@@ -7,6 +7,10 @@ export const en = {
     photo: 'photo',
     showPassword: 'Show password',
     hidePassword: 'Hide password',
+    search: 'Search',
+    clearSearch: 'Clear search',
+    decreaseQuantity: 'Decrease quantity',
+    increaseQuantity: 'Increase quantity',
   },
   menu: {
     title: 'Menu',
