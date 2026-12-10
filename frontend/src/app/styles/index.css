@@ -32,6 +32,13 @@
 
   --animate-spinner: spin 900ms linear infinite;
   --animate-skeleton: skeleton 1.2s ease-in-out infinite;
+  --animate-pop: pop 140ms ease-out;
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.985);
+    }
+  }
   --animate-toast-in: toast-in 180ms ease-out;
   --animate-toast-out: toast-out 140ms ease-in forwards;
 
@@ -314,6 +321,24 @@
     var(--color-bg-placeholder-stripe) 0 12px,
     var(--color-bg-placeholder) 12px 24px
   );
+}
+
+/* Below or above while the menu fits whole; a long list scrolls below if 4 field heights fit, otherwise above */
+@position-try --anchored-below-scroll {
+  min-height: calc(anchor-size(height) * 4);
+  max-height: calc(100% - var(--space-16));
+}
+
+@position-try --anchored-above-scroll {
+  position-area: top span-right;
+  margin: 0 0 var(--space-8);
+  max-height: calc(100% - var(--space-16));
+}
+
+@utility anchored-below {
+  position-area: bottom span-right;
+  position-try-fallbacks: flip-block, --anchored-below-scroll, --anchored-above-scroll;
+  width: anchor-size(width);
 }
 
 @utility search-cancel-hidden {

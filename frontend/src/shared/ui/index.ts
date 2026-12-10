@@ -30,6 +30,12 @@ export {
   type SegmentedVariant,
 } from './Segmented/Segmented';
 export {
+  SelectField,
+  type SelectFieldOption,
+  type SelectFieldProps,
+  type SelectFieldSize,
+} from './SelectField/SelectField';
+export {
   Skeleton,
   type SkeletonProps,
   type SkeletonRadius,
