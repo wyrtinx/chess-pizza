@@ -5,6 +5,11 @@ export { Link, type LinkProps, type LinkSize } from './Link/Link';
 export { Logo, type LogoProps, type LogoSize } from './Logo/Logo';
 export { NavLink, type NavLinkProps } from './NavLink/NavLink';
 export {
+  ProductImage,
+  type ProductImageProps,
+  type ProductImageRatio,
+} from './ProductImage/ProductImage';
+export {
   Skeleton,
   type SkeletonProps,
   type SkeletonRadius,
