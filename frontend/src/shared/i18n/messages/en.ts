@@ -12,6 +12,7 @@ export const en = {
     clearSearch: 'Clear search',
     decreaseQuantity: 'Decrease quantity',
     increaseQuantity: 'Increase quantity',
+    quantity: 'Quantity',
   },
   menu: {
     title: 'Menu',

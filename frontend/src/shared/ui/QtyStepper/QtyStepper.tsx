@@ -93,11 +93,8 @@ export function QtyStepper({
         atLimit={min !== undefined && qty <= min}
         onClick={onDec}
       />
-      <output
-        aria-live="polite"
-        className={cn('text-center text-primary', sizeStyle.qty)}
-      >
-        {qty}
+      <output className={cn('text-center text-primary', sizeStyle.qty)}>
+        <span className="sr-only">{t('common.quantity')}</span> {qty}
       </output>
       <QtyButton
         icon={PlusIcon}
