@@ -39,19 +39,21 @@ interface QtyButtonProps {
   icon: ComponentType<IconProps>;
   label: string;
   size: QtyStepperSize;
-  disabled: boolean;
+  atLimit: boolean;
   onClick: () => void;
 }
 
-function QtyButton({ icon: Icon, label, size, disabled, onClick }: QtyButtonProps) {
+function QtyButton({ icon: Icon, label, size, atLimit, onClick }: QtyButtonProps) {
   return (
     <button
       type="button"
       aria-label={label}
-      disabled={disabled}
-      onClick={onClick}
+      aria-disabled={atLimit || undefined}
+      onClick={() => {
+        if (!atLimit) onClick();
+      }}
       className={cn(
-        'relative inline-flex shrink-0 items-center justify-center rounded-sm text-icon-default outline-none after:absolute after:top-1/2 after:left-1/2 after:size-touch after:-translate-x-1/2 after:-translate-y-1/2 focus-visible:shadow-focus-ring enabled:hover:bg-hover disabled:cursor-not-allowed disabled:opacity-45',
+        'relative inline-flex shrink-0 items-center justify-center rounded-sm text-icon-default outline-none after:absolute after:top-1/2 after:left-1/2 after:size-touch after:-translate-x-1/2 after:-translate-y-1/2 not-aria-disabled:hover:bg-hover focus-visible:shadow-focus-ring aria-disabled:cursor-not-allowed aria-disabled:opacity-45',
         sizeClasses[size].button,
       )}
     >
@@ -88,7 +90,7 @@ export function QtyStepper({
         icon={MinusIcon}
         label={t('common.decreaseQuantity')}
         size={size}
-        disabled={min !== undefined && qty <= min}
+        atLimit={min !== undefined && qty <= min}
         onClick={onDec}
       />
       <output
@@ -101,7 +103,7 @@ export function QtyStepper({
         icon={PlusIcon}
         label={t('common.increaseQuantity')}
         size={size}
-        disabled={max !== undefined && qty >= max}
+        atLimit={max !== undefined && qty >= max}
         onClick={onInc}
       />
     </div>

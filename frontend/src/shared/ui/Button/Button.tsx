@@ -183,19 +183,27 @@ export function Button({
     );
   }
 
-  const { loading: _loading, disabled = false, type = 'button', ...buttonProps } = rest;
+  const { loading: _loading, disabled = false, type = 'button', onClick, ...buttonProps } = rest;
 
   return (
     <button
       type={type}
-      disabled={disabled || loading}
+      disabled={disabled}
+      aria-disabled={loading || undefined}
       aria-busy={loading || undefined}
       aria-label={hideLabel ? label : undefined}
       className={classes(
-        disabled ?
-          'cursor-not-allowed opacity-45 shadow-none'
-        : !loading && variantStyle.interactive,
+        disabled ? 'cursor-not-allowed opacity-45 shadow-none'
+        : loading ? 'cursor-default'
+        : variantStyle.interactive,
       )}
+      onClick={(event) => {
+        if (loading) {
+          event.preventDefault();
+          return;
+        }
+        onClick?.(event);
+      }}
       {...buttonProps}
     >
       {content}
