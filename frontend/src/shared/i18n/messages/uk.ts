@@ -7,6 +7,8 @@ export const uk: Messages = {
     loading: 'Завантаження',
     logoLabel: 'Chess Pizza — на головну',
     photo: 'фото',
+    showPassword: 'Показати пароль',
+    hidePassword: 'Сховати пароль',
     search: 'Пошук',
     clearSearch: 'Очистити пошук',
     decreaseQuantity: 'Зменшити кількість',

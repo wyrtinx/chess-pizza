@@ -195,6 +195,7 @@
   --spacing-control-lg: var(--size-control-lg);
   --spacing-radio: var(--size-radio);
   --spacing-nav-underline: var(--size-nav-underline);
+  --spacing-textarea: var(--size-textarea);
   --spacing-qty-btn-sm: var(--size-qty-btn-sm);
   --spacing-qty-btn-md: var(--size-qty-btn-md);
 

@@ -37,3 +37,9 @@ export { Spinner, type SpinnerProps, type SpinnerSize, type SpinnerTone } from '
 export { Stripes, type StripesProps } from './Stripes/Stripes';
 export { SummaryRow, type SummaryRowKind, type SummaryRowProps } from './SummaryRow/SummaryRow';
 export { Tag, type TagProps, type TagSize, type TagTone } from './Tag/Tag';
+export {
+  TextField,
+  type TextFieldInputProps,
+  type TextFieldProps,
+  type TextFieldTextareaProps,
+} from './TextField/TextField';
