@@ -195,6 +195,8 @@
   --spacing-control-lg: var(--size-control-lg);
   --spacing-radio: var(--size-radio);
   --spacing-nav-underline: var(--size-nav-underline);
+  --spacing-qty-btn-sm: var(--size-qty-btn-sm);
+  --spacing-qty-btn-md: var(--size-qty-btn-md);
 
   /* Text styles: font-size, line-height, letter-spacing, weight */
   --text-display: var(--type-display);
