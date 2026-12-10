@@ -10,6 +10,14 @@ export {
   type ProductImageRatio,
 } from './ProductImage/ProductImage';
 export {
+  Segmented,
+  type SegmentedOption,
+  type SegmentedProps,
+  type SegmentedSize,
+  type SegmentedTone,
+  type SegmentedVariant,
+} from './Segmented/Segmented';
+export {
   Skeleton,
   type SkeletonProps,
   type SkeletonRadius,
