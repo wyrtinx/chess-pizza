@@ -11,6 +11,7 @@ export {
   type ProductImageRatio,
 } from './ProductImage/ProductImage';
 export { Radio, type RadioProps } from './Radio/Radio';
+export { SearchField, type SearchFieldProps } from './SearchField/SearchField';
 export {
   Segmented,
   type SegmentedOption,
