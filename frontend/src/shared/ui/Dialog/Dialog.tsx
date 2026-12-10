@@ -6,6 +6,7 @@ import { cn } from '../../lib';
 import { Button } from '../Button/Button';
 
 export type DialogVariant = 'modal' | 'panel';
+export type DialogSize = 'sm' | 'md' | 'lg';
 
 type DialogLabelProps =
   | { 'aria-labelledby': string; 'aria-label'?: never }
@@ -19,13 +20,21 @@ export type DialogProps = Omit<
     open: boolean;
     onClose: () => void;
     variant?: DialogVariant;
+    size?: DialogSize;
+    showClose?: boolean;
   };
+
+const sizeClasses = {
+  sm: 'sm:max-w-modal-sm',
+  md: 'sm:max-w-modal-md',
+  lg: 'sm:max-w-modal-lg',
+} satisfies Record<DialogSize, string>;
 
 const variantClasses = {
   modal: {
     root: 'pt-48 open:duration-sheet-in open:backdrop:duration-sheet-in sm:items-center sm:justify-center sm:p-24 sm:open:duration-modal-in sm:open:backdrop:duration-modal-in',
     surface:
-      'h-full translate-y-full rounded-t-lg shadow-l group-open:duration-sheet-in starting:group-open:translate-y-full sm:h-auto sm:max-h-full sm:max-w-dialog-modal sm:translate-y-12 sm:scale-modal-from sm:rounded-lg sm:opacity-0 sm:group-open:duration-modal-in sm:starting:group-open:translate-y-12 sm:starting:group-open:scale-modal-from sm:starting:group-open:opacity-0',
+      'h-full translate-y-full rounded-t-lg shadow-l group-open:duration-sheet-in starting:group-open:translate-y-full sm:h-auto sm:max-h-full sm:translate-y-12 sm:scale-modal-from sm:rounded-lg sm:opacity-0 sm:group-open:duration-modal-in sm:starting:group-open:translate-y-12 sm:starting:group-open:scale-modal-from sm:starting:group-open:opacity-0',
     close: 'top-12 right-16 sm:top-16',
   },
   panel: {
@@ -40,6 +49,8 @@ export function Dialog({
   open,
   onClose,
   variant = 'modal',
+  size = 'sm',
+  showClose = true,
   className,
   children,
   ...props
@@ -109,6 +120,7 @@ export function Dialog({
         className={cn(
           'relative flex w-full flex-col overflow-hidden bg-page transition duration-dialog-out ease-in group-open:translate-0 group-open:scale-100 group-open:opacity-100 group-open:ease-out',
           styles.surface,
+          variant === 'modal' && sizeClasses[size],
         )}
       >
         {variant === 'modal' && (
@@ -116,18 +128,20 @@ export function Dialog({
             aria-hidden
             className="relative h-48 shrink-0 sm:hidden"
           >
-            <span className="top-grabber-offset w-grabber absolute left-1/2 h-4 -translate-x-1/2 rounded-full bg-border-control opacity-50" />
+            <span className="absolute top-grabber-offset left-1/2 h-4 w-grabber -translate-x-1/2 rounded-full bg-border-control opacity-50" />
           </div>
         )}
-        <Button
-          variant="ghost"
-          size="md"
-          icon={XIcon}
-          label={t('common.close')}
-          hideLabel
-          className={cn('absolute z-10', styles.close)}
-          onClick={onClose}
-        />
+        {showClose && (
+          <Button
+            variant="ghost"
+            size="md"
+            icon={XIcon}
+            label={t('common.close')}
+            hideLabel
+            className={cn('absolute z-10', styles.close)}
+            onClick={onClose}
+          />
+        )}
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">
           {children}
         </div>
