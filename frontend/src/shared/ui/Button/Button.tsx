@@ -194,7 +194,7 @@ export function Button({
       className={classes(
         disabled ?
           'cursor-not-allowed opacity-45 shadow-none'
-        : !loading && `cursor-pointer ${variantStyle.interactive}`,
+        : !loading && variantStyle.interactive,
       )}
       {...buttonProps}
     >
