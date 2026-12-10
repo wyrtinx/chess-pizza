@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -119,10 +120,35 @@ export function ToastProvider({ children }: ToastProviderProps) {
 
   const api = useMemo(() => ({ show }), [show]);
 
+  const regionRef = useRef<HTMLDivElement>(null);
+  const shownId = useRef(0);
+  const lastId = toasts.at(-1)?.id;
+
+  // Re-showing the popover puts it above a <dialog> opened with showModal() after it
+  useLayoutEffect(() => {
+    const region = regionRef.current;
+    if (!region?.isConnected) return;
+    const isOpen = region.matches(':popover-open');
+
+    if (lastId === undefined) {
+      if (isOpen) region.hidePopover();
+      return;
+    }
+    if (isOpen && lastId === shownId.current) return;
+
+    shownId.current = lastId;
+    if (isOpen) region.hidePopover();
+    region.showPopover();
+  }, [lastId]);
+
   return (
     <ToastContext value={api}>
       {children}
-      <div className="pointer-events-none fixed inset-x-gutter bottom-24 z-50 flex flex-col items-stretch gap-8 sm:items-center">
+      <div
+        ref={regionRef}
+        popover="manual"
+        className="pointer-events-none fixed inset-x-gutter top-auto bottom-24 m-0 flex h-auto w-auto flex-col items-stretch gap-8 overflow-visible border-0 bg-transparent p-0 not-open:hidden sm:items-center"
+      >
         {toasts.map((toast) => (
           <ToastItem
             key={toast.id}
