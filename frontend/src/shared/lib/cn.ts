@@ -46,6 +46,7 @@ const twMerge = extendTailwindMerge({
         'radio',
         'nav-underline',
         'textarea',
+        'empty-illustration',
         'qty-btn-sm',
         'qty-btn-md',
         (value: string) => value.startsWith('control-'),
