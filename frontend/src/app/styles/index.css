@@ -297,6 +297,12 @@
   );
 }
 
+@utility search-cancel-hidden {
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
 @layer base {
   html {
     background-color: var(--color-bg-page);
