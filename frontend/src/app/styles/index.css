@@ -316,7 +316,7 @@
     0 0 0 2px var(--color-bg-page), 0 0 0 4px var(--color-border-focus),
     0 0 10px 4px var(--color-effect-focus-glow);
   --shadow-focus-ring-inverse:
-    0 0 0 2px var(--color-bg-inverse), 0 0 0 4px var(--prim-sand-50),
+    0 0 0 2px var(--color-bg-inverse), 0 0 0 4px var(--color-text-on-accent),
     0 0 10px 4px var(--color-effect-focus-glow-inverse);
 }
 
