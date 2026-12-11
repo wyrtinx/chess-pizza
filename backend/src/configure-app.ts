@@ -15,6 +15,7 @@ import {
   REQUEST_ID_HEADER,
   requestIdMiddleware,
 } from './common/request-id/request-id.middleware.js';
+import { serveWeb } from './common/web/serve-web.js';
 import type { Env } from './config/env.js';
 
 export const GLOBAL_PREFIX = 'api/v1';
@@ -44,6 +45,9 @@ export function configureApp(app: NestExpressApplication): void {
     // helmet allows same-origin only; product photos are shown on the frontend's origin.
     setHeaders: (res) => res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin'),
   });
+
+  const webDistDir = config.get('WEB_DIST_DIR', { infer: true });
+  if (webDistDir !== undefined) serveWeb(app, webDistDir);
 
   app.setGlobalPrefix(GLOBAL_PREFIX);
   app.useGlobalPipes(createValidationPipe());
