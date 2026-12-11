@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import type { PizzaOptions } from '@/entities/meta';
 import type { Product } from '@/entities/product';
-import { getUnitPrice, MAX_QUANTITY, useCartPanel, useCartStore } from '@/features/cart';
+import { getUnitPrice, MAX_QUANTITY, useCartStore } from '@/features/cart';
 import { ProductOptions, useProductOptions } from '@/features/product-options';
 import { BagIcon } from '@/shared/assets/icons';
 import { useLocale, useLocalize, useT } from '@/shared/i18n';
@@ -24,7 +24,6 @@ export function DetailContent({ product, pizza, titleId, onClose }: DetailConten
   const localize = useLocalize();
   const toast = useToast();
   const addToCart = useCartStore((state) => state.add);
-  const showCart = useCartPanel((state) => state.show);
   const options = useProductOptions(pizza);
   const [quantity, setQuantity] = useState(1);
 
@@ -38,7 +37,7 @@ export function DetailContent({ product, pizza, titleId, onClose }: DetailConten
     const result = addToCart({ productId: product.id, ...selection, quantity });
     if (result === 'added') {
       onClose();
-      showCart();
+      toast.show({ tone: 'success', message: t('productDetail.added', { name }) });
       return;
     }
     toast.show({

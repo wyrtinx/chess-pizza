@@ -62,6 +62,7 @@ export const uk: Messages = {
   productDetail: {
     addToCart: 'До кошика',
     addToCartTotal: 'До кошика · {total}',
+    added: 'Додано в кошик: {name}',
     quantityLimit: 'Не більше 99 шт. однієї позиції',
     linesLimit: 'У кошику може бути до 30 позицій',
   },

@@ -60,6 +60,7 @@ export const en = {
   productDetail: {
     addToCart: 'Add to cart',
     addToCartTotal: 'Add to cart · {total}',
+    added: 'Added to cart: {name}',
     quantityLimit: 'No more than 99 of one item',
     linesLimit: 'The cart holds up to 30 items',
   },
