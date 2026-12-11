@@ -182,6 +182,8 @@
   --size-header-row: 32px;
   --size-product-card-min: 258px;
   --size-menu-sort: 260px;
+  --size-product-detail: 475px;
+  --size-product-detail-info: 340px;
 
   /* Layout: Mobile */
   --layout-page-gutter: 16px;

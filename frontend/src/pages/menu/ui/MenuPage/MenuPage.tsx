@@ -1,14 +1,20 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
-import { useSearchParams } from 'react-router';
+import { useLocation, useNavigate, useSearchParams } from 'react-router';
 
 import { ProductCard, useProducts, type Product } from '@/entities/product';
 import { applyMenuFilters, MenuToolbar, useMenuFilters } from '@/features/menu-filters';
 import { RefreshIcon } from '@/shared/assets/icons';
 import { useLocale, useT, type Locale } from '@/shared/i18n';
 import { Alert, Button, EmptyState } from '@/shared/ui';
+import { ProductDetail } from '@/widgets/product-detail';
 
 const SKELETON_COUNT = 8;
+const PRODUCT_PARAM = 'product';
+
+function isOpenedInApp(state: unknown) {
+  return typeof state === 'object' && state !== null && 'productOpenedInApp' in state;
+}
 
 function countForm(locale: Locale, count: number) {
   const form = new Intl.PluralRules(locale).select(count);
@@ -20,7 +26,10 @@ export function MenuPage() {
   const { locale } = useLocale();
   const products = useProducts();
   const menu = useMenuFilters();
-  const [, setParams] = useSearchParams();
+  const [params, setParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const openedInApp = isOpenedInApp(location.state);
 
   const visible = useMemo(
     () => (products.data ? applyMenuFilters(products.data, menu.filters) : []),
@@ -31,11 +40,26 @@ export function MenuPage() {
     setParams(
       (current) => {
         const next = new URLSearchParams(current);
-        next.set('product', product.id);
+        next.set(PRODUCT_PARAM, product.id);
         return next;
       },
-      { preventScrollReset: true },
+      { preventScrollReset: true, state: { productOpenedInApp: true } },
     );
+
+  const closeProduct = useCallback(() => {
+    if (openedInApp) {
+      void navigate(-1);
+      return;
+    }
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+        next.delete(PRODUCT_PARAM);
+        return next;
+      },
+      { replace: true, preventScrollReset: true },
+    );
+  }, [openedInApp, navigate, setParams]);
 
   const count = t(`menu.count.${countForm(locale, visible.length)}`, { count: visible.length });
 
@@ -115,6 +139,10 @@ export function MenuPage() {
           </ul>
         )}
       </div>
+      <ProductDetail
+        productId={params.get(PRODUCT_PARAM)}
+        onClose={closeProduct}
+      />
     </>
   );
 }

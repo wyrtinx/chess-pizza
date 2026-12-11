@@ -48,6 +48,23 @@ export const uk: Messages = {
       spicy: 'Гостра',
     },
   },
+  productOptions: {
+    size: 'розмір',
+    sizeCm: '{value}\u00a0см',
+    dough: 'тісто',
+    doughs: {
+      traditional: 'традиційне',
+      thin: 'тонке',
+    },
+    toppings: 'добавки',
+  },
+  productDetail: {
+    addToCart: 'До кошика',
+    addToCartTotal: 'До кошика · {total}',
+    added: 'Додано в кошик: {name}',
+    quantityLimit: 'Не більше 99 шт. однієї позиції',
+    linesLimit: 'У кошику може бути до 30 позицій',
+  },
   menu: {
     title: 'Меню',
     count: {
