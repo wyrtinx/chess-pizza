@@ -37,6 +37,7 @@
   --transition-duration-modal-in: 200ms;
   --transition-duration-sheet-in: 220ms;
   --transition-duration-dialog-out: 180ms;
+  --blur-header: 10px;
   --scale-modal-from: 98.5%;
 
   @keyframes skeleton {
@@ -228,6 +229,10 @@
   --spacing-qty-btn-sm: var(--size-qty-btn-sm);
   --spacing-qty-btn-md: var(--size-qty-btn-md);
   --spacing-skeleton-text: var(--size-skeleton-text);
+  --spacing-article: var(--size-article);
+  --spacing-empty-state-sm: var(--size-empty-state-sm);
+  --spacing-empty-state-md: var(--size-empty-state-md);
+  --spacing-header-row: var(--size-header-row);
   --translate-panel-hidden: calc(100% + var(--space-16));
   --container-content: var(--layout-content-max);
 

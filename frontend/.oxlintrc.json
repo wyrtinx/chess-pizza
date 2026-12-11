@@ -17,11 +17,11 @@
       {
         "patterns": [
           {
-            "regex": "^@/(pages|features|entities)/[^/]+/",
+            "regex": "^@/(pages|widgets|features|entities)/[^/]+/",
             "message": "Import a slice through its public API: @/<layer>/<slice>."
           },
           {
-            "regex": "^@/shared/(ui|lib|api|i18n|assets/icons)/",
+            "regex": "^@/shared/(ui|lib|api|i18n|config|assets/icons)/",
             "message": "Import a shared segment through its index: @/shared/<segment>."
           }
         ]
@@ -41,16 +41,40 @@
           {
             "patterns": [
               {
-                "regex": "^@/(pages|features|entities)/[^/]+/",
+                "regex": "^@/(pages|widgets|features|entities)/[^/]+/",
                 "message": "Import a slice through its public API: @/<layer>/<slice>."
               },
               {
-                "regex": "^@/shared/(ui|lib|api|i18n|assets/icons)/",
+                "regex": "^@/shared/(ui|lib|api|i18n|config|assets/icons)/",
                 "message": "Import a shared segment through its index: @/shared/<segment>."
               },
               {
                 "regex": "^@/(app|pages)(/|$)",
-                "message": "Pages import only lower layers (features, entities, shared); slices of one layer do not import each other."
+                "message": "Pages import only lower layers (widgets, features, entities, shared); slices of one layer do not import each other."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/widgets/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/(pages|widgets|features|entities)/[^/]+/",
+                "message": "Import a slice through its public API: @/<layer>/<slice>."
+              },
+              {
+                "regex": "^@/shared/(ui|lib|api|i18n|config|assets/icons)/",
+                "message": "Import a shared segment through its index: @/shared/<segment>."
+              },
+              {
+                "regex": "^@/(app|pages|widgets)(/|$)",
+                "message": "Widgets import only lower layers (features, entities, shared); slices of one layer do not import each other."
               }
             ]
           }
@@ -65,15 +89,15 @@
           {
             "patterns": [
               {
-                "regex": "^@/(pages|features|entities)/[^/]+/",
+                "regex": "^@/(pages|widgets|features|entities)/[^/]+/",
                 "message": "Import a slice through its public API: @/<layer>/<slice>."
               },
               {
-                "regex": "^@/shared/(ui|lib|api|i18n|assets/icons)/",
+                "regex": "^@/shared/(ui|lib|api|i18n|config|assets/icons)/",
                 "message": "Import a shared segment through its index: @/shared/<segment>."
               },
               {
-                "regex": "^@/(app|pages|features)(/|$)",
+                "regex": "^@/(app|pages|widgets|features)(/|$)",
                 "message": "Features import only lower layers (entities, shared); slices of one layer do not import each other."
               }
             ]
@@ -89,15 +113,15 @@
           {
             "patterns": [
               {
-                "regex": "^@/(pages|features|entities)/[^/]+/",
+                "regex": "^@/(pages|widgets|features|entities)/[^/]+/",
                 "message": "Import a slice through its public API: @/<layer>/<slice>."
               },
               {
-                "regex": "^@/shared/(ui|lib|api|i18n|assets/icons)/",
+                "regex": "^@/shared/(ui|lib|api|i18n|config|assets/icons)/",
                 "message": "Import a shared segment through its index: @/shared/<segment>."
               },
               {
-                "regex": "^@/(app|pages|features|entities)(/|$)",
+                "regex": "^@/(app|pages|widgets|features|entities)(/|$)",
                 "message": "Entities import only shared; slices of one layer do not import each other."
               }
             ]
@@ -113,7 +137,7 @@
           {
             "patterns": [
               {
-                "regex": "^@/(app|pages|features|entities|shared)(/|$)",
+                "regex": "^@/(app|pages|widgets|features|entities|shared)(/|$)",
                 "message": "Inside shared use relative imports; shared never imports upper layers."
               }
             ]

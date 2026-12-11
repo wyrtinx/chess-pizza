@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib';
 
 export type EmptyStateSize = 'sm' | 'md' | 'lg';
-export type EmptyStateHeadingLevel = 'h2' | 'h3';
+export type EmptyStateHeadingLevel = 'h1' | 'h2' | 'h3';
 
 export interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'title' | 'children'> {
   size?: EmptyStateSize;
@@ -17,19 +17,19 @@ export interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'title' | '
 
 const sizeClasses = {
   sm: {
-    root: 'gap-20 px-16 py-32',
+    root: 'max-w-empty-state-sm gap-20 px-16 py-32',
     text: 'gap-8',
     title: 'text-h4',
     description: 'text-body-s',
   },
   md: {
-    root: 'gap-20 rounded-lg bg-surface p-48',
+    root: 'max-w-empty-state-md gap-20 rounded-lg bg-surface p-48',
     text: 'gap-8',
     title: 'text-h3',
     description: 'text-body-s',
   },
   lg: {
-    root: 'gap-24 px-16 py-32',
+    root: 'max-w-empty-state-md gap-24 px-16 py-32',
     text: 'gap-12',
     title: 'text-h2',
     description: 'text-body-m',
@@ -55,7 +55,7 @@ export function EmptyState({
 
   return (
     <div
-      className={cn('flex flex-col items-center text-center', classes.root, className)}
+      className={cn('flex w-full flex-col items-center text-center', classes.root, className)}
       {...props}
     >
       {size === 'lg' && illustration && (

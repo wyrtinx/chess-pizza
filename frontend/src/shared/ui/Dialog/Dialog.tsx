@@ -32,9 +32,9 @@ const sizeClasses = {
 
 const variantClasses = {
   modal: {
-    root: 'pt-48 open:duration-sheet-in open:backdrop:duration-sheet-in sm:items-center sm:justify-center sm:p-24 sm:open:duration-modal-in sm:open:backdrop:duration-modal-in',
+    root: 'items-end pt-48 open:duration-sheet-in open:backdrop:duration-sheet-in sm:items-center sm:justify-center sm:p-24 sm:open:duration-modal-in sm:open:backdrop:duration-modal-in',
     surface:
-      'h-full translate-y-full rounded-t-lg shadow-l group-open:duration-sheet-in starting:group-open:translate-y-full sm:h-auto sm:max-h-full sm:translate-y-12 sm:scale-modal-from sm:rounded-lg sm:opacity-0 sm:group-open:duration-modal-in sm:starting:group-open:translate-y-12 sm:starting:group-open:scale-modal-from sm:starting:group-open:opacity-0',
+      'max-h-full translate-y-full rounded-t-lg shadow-l group-open:duration-sheet-in starting:group-open:translate-y-full sm:translate-y-12 sm:scale-modal-from sm:rounded-lg sm:opacity-0 sm:group-open:duration-modal-in sm:starting:group-open:translate-y-12 sm:starting:group-open:scale-modal-from sm:starting:group-open:opacity-0',
     close: 'top-12 right-16 sm:top-16',
   },
   panel: {

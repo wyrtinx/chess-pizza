@@ -96,7 +96,7 @@ const meta = preview.meta({
       mapping: SECONDARY_ACTIONS,
     },
     illustration: { control: 'boolean' },
-    headingLevel: { control: 'inline-radio', options: ['h2', 'h3'] },
+    headingLevel: { control: 'inline-radio', options: ['h1', 'h2', 'h3'] },
   },
   parameters: { layout: 'padded' },
 });
