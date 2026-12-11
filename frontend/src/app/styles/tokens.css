@@ -185,6 +185,8 @@
   --size-product-detail: 475px;
   --size-product-detail-info: 340px;
   --size-cart-thumb: 62px;
+  --size-checkout-summary: 368px;
+  --size-checkout-mode: 420px;
 
   /* Layout: Mobile */
   --layout-page-gutter: 16px;
