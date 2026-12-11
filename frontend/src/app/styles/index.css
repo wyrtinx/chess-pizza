@@ -396,3 +396,19 @@
 @utility grid-cols-products {
   grid-template-columns: repeat(auto-fill, minmax(min(var(--size-product-card-min), 100%), 1fr));
 }
+
+@utility touch-target {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    min-width: var(--layout-touch-min);
+    height: 100%;
+    min-height: var(--layout-touch-min);
+    translate: -50% -50%;
+  }
+}

@@ -19,7 +19,7 @@ const sizeClasses = {
 
 export function Link({ href, label, size = 'md', className, ...props }: LinkProps) {
   const classes = cn(
-    'inline-block rounded-sm text-link underline-offset-3 outline-none hover:text-link-hover hover:underline focus-visible:shadow-focus-ring',
+    'touch-target inline-block rounded-sm text-link underline-offset-3 outline-none hover:text-link-hover hover:underline focus-visible:shadow-focus-ring',
     sizeClasses[size],
     className,
   );

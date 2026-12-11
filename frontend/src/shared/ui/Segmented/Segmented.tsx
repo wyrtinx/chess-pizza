@@ -85,7 +85,7 @@ export function Segmented<T extends string>({
           <label
             key={optionValue}
             className={cn(
-              'relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap has-focus-visible:shadow-focus-ring',
+              'touch-target inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap has-focus-visible:shadow-focus-ring',
               itemSizeClasses[size],
               checked ? activeClasses[variant] : 'text-secondary hover:bg-hover hover:text-primary',
               full && 'flex-1',

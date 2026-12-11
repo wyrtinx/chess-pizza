@@ -3,16 +3,12 @@ import { useMemo } from 'react';
 import { ProductCard, useProducts, type Product } from '@/entities/product';
 import { applyMenuFilters, MenuToolbar, useMenuFilters } from '@/features/menu-filters';
 import { RefreshIcon } from '@/shared/assets/icons';
-import { useLocale, useT, type Locale } from '@/shared/i18n';
+import { useLocale, useT } from '@/shared/i18n';
+import { pluralForm } from '@/shared/lib';
 import { Alert, Button, EmptyState } from '@/shared/ui';
 import { ProductDetail, useProductParam } from '@/widgets/product-detail';
 
 const SKELETON_COUNT = 8;
-
-function countForm(locale: Locale, count: number) {
-  const form = new Intl.PluralRules(locale).select(count);
-  return form === 'one' || form === 'few' || form === 'many' ? form : 'other';
-}
 
 export function MenuPage() {
   const t = useT();
@@ -28,7 +24,7 @@ export function MenuPage() {
 
   const openProduct = (product: Product) => productParam.open(product.id);
 
-  const count = t(`menu.count.${countForm(locale, visible.length)}`, { count: visible.length });
+  const count = t(`menu.count.${pluralForm(locale, visible.length)}`, { count: visible.length });
 
   return (
     <>

@@ -131,25 +131,29 @@ export function CartPanel() {
             </div>
             {isReady && (
               <div className="flex flex-col gap-12 rounded-t-lg bg-surface-2 p-16 sm:px-24 sm:pt-20 sm:pb-24">
-                <SummaryRow
-                  label={t('cart.subtotal')}
-                  value={formatPrice(summary.subtotal, locale)}
-                />
-                <SummaryRow
-                  label={t('cart.delivery')}
-                  value={
-                    summary.deliveryFee > 0 ?
-                      formatPrice(summary.deliveryFee, locale)
-                    : t('cart.freeDelivery')
-                  }
-                />
+                <dl className="flex flex-col gap-12">
+                  <SummaryRow
+                    label={t('cart.subtotal')}
+                    value={formatPrice(summary.subtotal, locale)}
+                  />
+                  <SummaryRow
+                    label={t('cart.delivery')}
+                    value={
+                      summary.deliveryFee > 0 ?
+                        formatPrice(summary.deliveryFee, locale)
+                      : t('cart.freeDelivery')
+                    }
+                  />
+                </dl>
                 <Divider />
-                <SummaryRow
-                  kind="totalSm"
-                  label={t('cart.total')}
-                  value={formatPrice(summary.total, locale)}
-                  className="pt-8"
-                />
+                <dl>
+                  <SummaryRow
+                    kind="totalSm"
+                    label={t('cart.total')}
+                    value={formatPrice(summary.total, locale)}
+                    className="pt-8"
+                  />
+                </dl>
                 <Button
                   size="lg"
                   iconRight={ArrowRightIcon}

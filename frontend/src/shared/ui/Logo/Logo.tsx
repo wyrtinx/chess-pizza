@@ -33,7 +33,7 @@ export function Logo({ size = 'sm', wordmark = true, className, ...props }: Logo
       to="/"
       aria-label={t('common.logoLabel')}
       className={cn(
-        'inline-flex shrink-0 items-center text-primary outline-none focus-visible:shadow-focus-ring',
+        'touch-target inline-flex shrink-0 items-center text-primary outline-none focus-visible:shadow-focus-ring',
         classes.root,
         className,
       )}
