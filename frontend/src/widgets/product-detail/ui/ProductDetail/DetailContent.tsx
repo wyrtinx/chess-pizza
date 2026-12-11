@@ -68,7 +68,7 @@ export function DetailContent({ product, pizza, titleId, onClose }: DetailConten
       }
       info={
         <>
-          <div className="sm:pr-40 flex flex-col gap-12">
+          <div className="flex flex-col gap-12 sm:pr-40">
             <h2
               id={titleId}
               className="font-heading text-h3 text-primary"

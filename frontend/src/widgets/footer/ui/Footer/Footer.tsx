@@ -24,7 +24,7 @@ export function Footer({ className, ...props }: FooterProps) {
       <div className="mx-auto flex max-w-content flex-col gap-16 px-gutter sm:gap-20">
         <div className="contents sm:flex sm:items-center sm:gap-20">
           <Logo className="self-start" />
-          <p className="flex flex-wrap items-center gap-x-4 text-body-xs text-secondary">
+          <div className="flex flex-wrap items-center gap-x-4 text-body-xs text-secondary">
             {hours && (
               <span>{t('footer.hours', { opens: hours.opensAt, closes: hours.closesAt })} ·</span>
             )}
@@ -35,7 +35,7 @@ export function Footer({ className, ...props }: FooterProps) {
               />
             )}
             <span>{formatPhone(PIZZERIA_PHONE)}</span>
-          </p>
+          </div>
           <LocaleSwitcher className="max-sm:order-1 sm:ml-auto" />
         </div>
         <div className="contents sm:flex sm:items-center sm:gap-20">

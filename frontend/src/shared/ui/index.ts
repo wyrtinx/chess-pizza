@@ -50,6 +50,7 @@ export {
 export { Spinner, type SpinnerProps, type SpinnerSize, type SpinnerTone } from './Spinner/Spinner';
 export { Stat, type StatProps } from './Stat/Stat';
 export { StatusDot, type StatusDotProps, type StatusDotTone } from './StatusDot/StatusDot';
+export { StepCard, type StepCardProps } from './StepCard/StepCard';
 export { Stripes, type StripesProps } from './Stripes/Stripes';
 export { SummaryRow, type SummaryRowKind, type SummaryRowProps } from './SummaryRow/SummaryRow';
 export { Tag, type TagProps, type TagSize, type TagTone } from './Tag/Tag';
