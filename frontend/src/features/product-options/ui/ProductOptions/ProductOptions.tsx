@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
 
-import type { Dough } from '@/entities/meta';
+import { doughLabelKeys } from '@/entities/meta';
 import { useLocalize, useT } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
 import { ChoiceChip, Segmented } from '@/shared/ui';
@@ -10,11 +10,6 @@ import type { ProductOptionsApi } from '../../model/use-product-options';
 export type ProductOptionsProps = Omit<ComponentProps<'div'>, 'children'> & {
   options: ProductOptionsApi;
 };
-
-const doughKeys = {
-  TRADITIONAL: 'productOptions.doughs.traditional',
-  THIN: 'productOptions.doughs.thin',
-} as const satisfies Record<Dough, string>;
 
 export function ProductOptions({ options, className, ...props }: ProductOptionsProps) {
   const t = useT();
@@ -56,7 +51,10 @@ export function ProductOptions({ options, className, ...props }: ProductOptionsP
         </span>
         <Segmented
           aria-label={t('productOptions.dough')}
-          options={pizza.doughs.map(({ dough }) => ({ value: dough, label: t(doughKeys[dough]) }))}
+          options={pizza.doughs.map(({ dough }) => ({
+            value: dough,
+            label: t(doughLabelKeys[dough]),
+          }))}
           value={selection.dough}
           onChange={options.setDough}
           size="md"

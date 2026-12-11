@@ -21,6 +21,7 @@ export const en = {
     nav: 'Main',
     menu: 'Menu',
     cart: 'Cart',
+    cartCount: 'Cart, items: {count}',
     openMenu: 'Open menu',
   },
   footer: {
@@ -59,9 +60,28 @@ export const en = {
   productDetail: {
     addToCart: 'Add to cart',
     addToCartTotal: 'Add to cart · {total}',
-    added: 'Added to cart: {name}',
     quantityLimit: 'No more than 99 of one item',
     linesLimit: 'The cart holds up to 30 items',
+  },
+  cart: {
+    title: 'Cart',
+    empty: {
+      title: 'Nothing here yet',
+      description: 'The oven is waiting. Start with a Margherita.',
+      action: 'To the menu',
+    },
+    remove: 'Remove: {name}',
+    unavailable: 'Item unavailable',
+    unavailableHint: 'No longer on the menu, it won’t be ordered',
+    upsell: {
+      title: 'Almost free delivery',
+      text: 'Add {amount} more and we’ll deliver for free',
+    },
+    subtotal: 'Dishes',
+    delivery: 'Delivery',
+    freeDelivery: 'free',
+    total: 'Total',
+    checkout: 'Checkout',
   },
   menu: {
     title: 'Menu',

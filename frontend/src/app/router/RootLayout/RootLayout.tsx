@@ -1,6 +1,7 @@
 import { Outlet, ScrollRestoration } from 'react-router';
 
 import { useT } from '@/shared/i18n';
+import { CartPanel } from '@/widgets/cart-panel';
 import { Footer } from '@/widgets/footer';
 import { Header } from '@/widgets/header';
 
@@ -24,6 +25,7 @@ export function RootLayout() {
         <Outlet />
       </main>
       <Footer />
+      <CartPanel />
       <ScrollRestoration />
     </div>
   );
