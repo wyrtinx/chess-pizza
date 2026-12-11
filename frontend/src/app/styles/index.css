@@ -163,6 +163,7 @@
   --spacing-20: var(--space-20);
   --spacing-24: var(--space-24);
   --spacing-32: var(--space-32);
+  --spacing-40: var(--space-40);
   --spacing-48: var(--space-48);
   --spacing-gutter: var(--layout-page-gutter);
   --spacing-section: var(--layout-section-gap);
@@ -239,6 +240,8 @@
   --spacing-cart-thumb: var(--size-cart-thumb);
   --spacing-checkout-summary: var(--size-checkout-summary);
   --spacing-checkout-mode: var(--size-checkout-mode);
+  --spacing-step-badge: var(--size-step-badge);
+  --spacing-hero-image: var(--size-hero-image);
   --spacing-below-header: calc(
     var(--size-header-row) + var(--space-12) * 2 + var(--stroke-default) + var(--space-24)
   );

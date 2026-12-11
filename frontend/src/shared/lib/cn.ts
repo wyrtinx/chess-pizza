@@ -70,6 +70,8 @@ const twMerge = extendTailwindMerge({
         'cart-thumb',
         'checkout-summary',
         'checkout-mode',
+        'step-badge',
+        'hero-image',
         'below-header',
         (value: string) => value.startsWith('control-'),
       ],

@@ -64,7 +64,7 @@ export function DetailSkeleton({ titleId, withOptions, visible }: DetailSkeleton
           </h2>
           <div
             aria-hidden
-            className="sm:pr-40 flex flex-col gap-12"
+            className="flex flex-col gap-12 sm:pr-40"
           >
             <div className="flex items-center font-heading text-h3">
               <Skeleton

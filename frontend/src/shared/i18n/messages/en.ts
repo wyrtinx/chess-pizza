@@ -84,6 +84,36 @@ export const en = {
     total: 'Total',
     checkout: 'Checkout',
   },
+  home: {
+    hero: {
+      title: 'Your move — the pizza is already in the oven',
+      lead: 'Dough proofed for 48 hours, San Marzano tomatoes, fior di latte mozzarella. We fire it only after you order — so it arrives hot.',
+      etaValue: '{minutes} min',
+      etaCaption: 'average delivery',
+      freeDeliveryCaption: 'free delivery from',
+      cta: 'View the menu',
+      imageAlt: '{name} pizza',
+    },
+    popular: {
+      title: 'Most ordered',
+      allMenu: 'full menu →',
+    },
+    steps: {
+      title: 'How it works',
+      order: {
+        title: 'You build the order',
+        text: 'Size, dough, toppings — the price updates instantly.',
+      },
+      bake: {
+        title: 'We bake for 90 seconds',
+        text: 'Wood-fired oven at 480 °C, not a minute before you order.',
+      },
+      deliver: {
+        title: 'Courier at your door',
+        text: 'Thermal bag, live order status, pay the way you like.',
+      },
+    },
+  },
   menu: {
     title: 'Menu',
     count: {

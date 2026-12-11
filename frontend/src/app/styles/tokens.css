@@ -113,6 +113,7 @@
   --space-20: 20px;
   --space-24: 24px;
   --space-32: 32px;
+  --space-40: 40px;
   --space-48: 48px;
   --stroke-default: 1px;
   --stroke-focus: 2px;
@@ -187,6 +188,8 @@
   --size-cart-thumb: 62px;
   --size-checkout-summary: 368px;
   --size-checkout-mode: 420px;
+  --size-step-badge: 34px;
+  --size-hero-image: 240px;
 
   /* Layout: Mobile */
   --layout-page-gutter: 16px;
@@ -212,6 +215,7 @@
     --type-h2: 1.875rem;
     --type-h3: 1.5rem;
     --type-stat: 1.75rem;
+    --size-hero-image: 300px;
   }
 
   /* Layout: Desktop */
@@ -219,6 +223,7 @@
     --layout-section-gap: 48px;
     --layout-grid-gap: 24px;
     --layout-touch-min: 32px;
+    --size-hero-image: 240px;
     --type-display: 3.25rem;
     --type-h1: 2.625rem;
     --type-h2: 2.125rem;
