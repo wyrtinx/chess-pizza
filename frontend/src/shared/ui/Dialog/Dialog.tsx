@@ -102,7 +102,7 @@ export function Dialog({
     <dialog
       ref={ref}
       className={cn(
-        'group fixed inset-0 m-0 hidden size-auto max-h-none max-w-none overflow-hidden border-0 bg-transparent p-0 text-body transition transition-discrete duration-dialog-out ease-in open:flex open:ease-out',
+        'group fixed inset-0 m-0 hidden size-auto max-h-none max-w-none overflow-clip border-0 bg-transparent p-0 text-body transition transition-discrete duration-dialog-out ease-in open:flex open:ease-out',
         'backdrop:bg-scrim backdrop:opacity-0 backdrop:transition backdrop:duration-dialog-out backdrop:ease-in open:backdrop:opacity-100 open:backdrop:ease-out starting:open:backdrop:opacity-0',
         styles.root,
         className,
