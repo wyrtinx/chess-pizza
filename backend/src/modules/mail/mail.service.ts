@@ -22,16 +22,20 @@ import {
 @Injectable()
 export class MailService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly logger = new Logger(MailService.name);
-  private readonly from: string;
+  private readonly from: string | undefined;
 
   constructor(
-    @Inject(MAIL_TRANSPORTER) private readonly transporter: MailTransporter,
+    @Inject(MAIL_TRANSPORTER) private readonly transporter: MailTransporter | null,
     config: ConfigService<Env, true>,
   ) {
     this.from = config.get('MAIL_FROM', { infer: true });
   }
 
   onApplicationBootstrap(): void {
+    if (this.transporter === null) {
+      this.logger.warn('SMTP_HOST is not set, emails are disabled');
+      return;
+    }
     // Not awaited: an unreachable SMTP server must not block or break startup.
     this.transporter.verify().then(
       () => this.logger.log('SMTP server is reachable'),
@@ -40,7 +44,7 @@ export class MailService implements OnApplicationBootstrap, OnModuleDestroy {
   }
 
   onModuleDestroy(): void {
-    this.transporter.close();
+    this.transporter?.close();
   }
 
   /** Never throws: returns false when the mail could not be handed over to SMTP. */
@@ -50,6 +54,8 @@ export class MailService implements OnApplicationBootstrap, OnModuleDestroy {
     data: MailTemplateDataMap[K],
     locale: MailLocale,
   ): Promise<boolean> {
+    if (this.transporter === null) return false;
+
     try {
       const { subject, html, text } = renderMail(template, data, locale);
       const info = await this.transporter.sendMail({ from: this.from, to, subject, html, text });

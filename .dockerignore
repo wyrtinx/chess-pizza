@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/generated
+**/storybook-static
+**/*.tsbuildinfo
+**/.env*
+!**/.env.example
+.git
+.claude
+.vscode
+**/coverage
