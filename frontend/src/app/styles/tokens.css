@@ -176,6 +176,10 @@
   --size-qty-btn-sm: 22px;
   --size-qty-btn-md: 26px;
   --size-skeleton-text: 14px;
+  --size-article: 760px;
+  --size-empty-state-sm: 320px;
+  --size-empty-state-md: 560px;
+  --size-header-row: 32px;
 
   /* Layout: Mobile */
   --layout-page-gutter: 16px;

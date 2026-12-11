@@ -55,13 +55,15 @@ frontend/
    │  ├─ router/         router.ts, RootLayout/
    │  └─ styles/         index.css (@theme), tokens.css (змінні Figma)
    ├─ pages/             home/ menu/ checkout/ terms/ not-found/
-   ├─ features/          дії користувача: cart/ product-options/ menu-filters/ checkout-form/
+   ├─ widgets/           самостійні блоки сторінки: header/ footer/ cart-panel/
+   ├─ features/          дії користувача: cart/ product-options/ menu-filters/ checkout-form/ switch-locale/
    ├─ entities/          предметні сутності: product/ pizzeria/ meta/
    └─ shared/
       ├─ ui/             примітиви з Figma: Button/ Dialog/ TextField/ … + index.ts
       ├─ assets/icons/   svg/ (з Figma) · tsx/ (згенеровані) · index.ts (згенерований)
       ├─ api/            client.ts, schema.d.ts (згенерований), errors.ts + index.ts
       ├─ i18n/           messages/ (en.ts, uk.ts), locale.ts, translate.ts, I18nProvider/, use-t.ts + index.ts
+      ├─ config/         contacts.ts — сталі дані сайту + index.ts
       └─ lib/            cn.ts, format-price.ts, phone.ts … + index.ts
 ```
 
@@ -69,16 +71,16 @@ frontend/
 
 ```
 features/cart/
-├─ index.ts              публічний API слайсу: CartPanel, useCart …
+├─ index.ts              публічний API слайсу: CartLine, useCart …
 ├─ model/                cart-store.ts
 ├─ lib/                  merge-lines.ts
 └─ ui/
-   ├─ CartPanel/         CartPanel.tsx
    └─ CartLine/          CartLine.tsx
 ```
 
 **Шари й залежності**
-- Імпорт — **тільки вниз**: `app → pages → features → entities → shared`. Слайси одного шару (`features/cart` і `features/menu-filters`) один одного не імпортують.
+- Імпорт — **тільки вниз**: `app → pages → widgets → features → entities → shared`. Слайси одного шару (`features/cart` і `features/menu-filters`) один одного не імпортують.
+- `widgets` — великі самостійні блоки, з яких складаються сторінки й лейаут (шапка, футер, панель кошика): збирають фічі й сутності разом. Блок, потрібний лише одній сторінці, живе в її слайсі.
 - Сегменти слайсу: `ui/`, `model/` (стан, хуки), `api/` (запити), `lib/` (чисті функції). Заводимо лише ті, що потрібні.
 
 **Імена**
@@ -86,8 +88,8 @@ features/cart/
 - Усе інше — **kebab-case**: шари, слайси, сегменти, хуки, утиліти (`menu-filters/`, `use-cart.ts`, `format-price.ts`).
 
 **Імпорти й barrel-файли**
-- Снаружи — **через barrel** і аліас `@/`: `import { Button, Text } from '@/shared/ui'`, `import { CartPanel } from '@/features/cart'`. Глибокі шляхи (`@/shared/ui/Button/Button`, `@/features/cart/ui/...`) заборонені.
-- Barrel є в кожного сегмента `shared` (`ui`, `api`, `i18n`, `lib`), в іконок (генерує скрипт) і в кожного слайсу (`index.ts` у корені слайсу — його публічний API). У сегментах слайсів (`features/cart/ui/`) і в папках компонентів слайсів свого `index.ts` немає.
+- Снаружи — **через barrel** і аліас `@/`: `import { Button, Text } from '@/shared/ui'`, `import { Header } from '@/widgets/header'`. Глибокі шляхи (`@/shared/ui/Button/Button`, `@/features/cart/ui/...`) заборонені.
+- Barrel є в кожного сегмента `shared` (`ui`, `api`, `i18n`, `lib`, `config`), в іконок (генерує скрипт) і в кожного слайсу (`index.ts` у корені слайсу — його публічний API). У сегментах слайсів (`features/cart/ui/`) і в папках компонентів слайсів свого `index.ts` немає.
 - **Усередині** сегмента чи слайсу — тільки **відносні** імпорти (`../Text`), ніколи через власний barrel: інакше цикл.
 - У barrel — лише явні іменовані експорти (`export { Button } from './Button/Button'`), без `export *`.
 - Важких залежностей у `shared` не кладемо — їх отримала б кожна сторінка; таке живе в `features`.

@@ -1,6 +1,6 @@
-import { Link } from 'react-router';
-
+import { ArrowRightIcon } from '@/shared/assets/icons';
 import { useT } from '@/shared/i18n';
+import { Button, EmptyState } from '@/shared/ui';
 
 export function NotFoundPage() {
   const t = useT();
@@ -8,13 +8,27 @@ export function NotFoundPage() {
   return (
     <>
       <title>{t('common.pageTitle', { page: t('notFound.title') })}</title>
-      <h1 className="font-heading text-h1 text-primary">{t('notFound.title')}</h1>
-      <Link
-        to="/"
-        className="mt-16 inline-block text-label-l text-link underline hover:text-link-hover"
-      >
-        {t('notFound.backHome')}
-      </Link>
+      <EmptyState
+        size="lg"
+        headingLevel="h1"
+        title={t('notFound.heading')}
+        description={t('notFound.description')}
+        action={
+          <Button
+            href="/menu"
+            label={t('notFound.toMenu')}
+            iconRight={ArrowRightIcon}
+          />
+        }
+        secondaryAction={
+          <Button
+            href="/"
+            variant="outline"
+            label={t('notFound.backHome')}
+          />
+        }
+        className="m-auto"
+      />
     </>
   );
 }
