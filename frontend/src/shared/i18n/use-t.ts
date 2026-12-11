@@ -21,5 +21,5 @@ export function useLocale() {
 /** Picks the current language from API text: `localize(product.name)`. */
 export function useLocalize() {
   const { locale } = useI18n();
-  return useCallback((text: LocalizedText) => text[locale], [locale]);
+  return useCallback((text: LocalizedText) => text[locale] ?? text.uk, [locale]);
 }

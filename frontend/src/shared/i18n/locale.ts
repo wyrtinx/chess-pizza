@@ -3,7 +3,7 @@ export const locales = ['uk', 'en'] as const;
 export type Locale = (typeof locales)[number];
 
 /** Text that comes from the API in both languages, e.g. product names. */
-export type LocalizedText = Record<Locale, string>;
+export type LocalizedText = Pick<Record<Locale, string>, 'uk'> & Partial<Record<Locale, string>>;
 
 const STORAGE_KEY = 'chess-pizza:locale';
 const UKRAINIAN_FALLBACK_LANGUAGES = new Set(['uk', 'ru', 'be']);

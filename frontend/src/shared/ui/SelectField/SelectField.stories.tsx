@@ -35,11 +35,11 @@ const TIMES: SelectFieldOption[] = [
 ];
 
 const SORT_ORDERS: SelectFieldOption[] = [
-  { value: 'popular', label: 'Спочатку популярні' },
-  { value: 'new', label: 'Спочатку новинки' },
-  { value: 'price-asc', label: 'Ціна: за зростанням' },
-  { value: 'price-desc', label: 'Ціна: за спаданням' },
-  { value: 'spicy', label: 'Спочатку гострі' },
+  { value: 'popular', label: 'Спочатку популярні', shortLabel: 'Популярні' },
+  { value: 'new', label: 'Спочатку новинки', shortLabel: 'Новинки' },
+  { value: 'price-asc', label: 'Ціна: за зростанням', shortLabel: 'Дешевші' },
+  { value: 'price-desc', label: 'Ціна: за спаданням', shortLabel: 'Дорожчі' },
+  { value: 'spicy', label: 'Спочатку гострі', shortLabel: 'Гострі' },
 ];
 
 const OPTION_SETS = { pizzerias: PIZZERIAS, times: TIMES, sortOrders: SORT_ORDERS };

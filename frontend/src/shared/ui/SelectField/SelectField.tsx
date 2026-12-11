@@ -24,6 +24,7 @@ export type SelectFieldSize = 'md' | 'sm';
 export interface SelectFieldOption<T extends string = string> {
   value: T;
   label: string;
+  shortLabel?: string;
 }
 
 export interface SelectFieldProps<T extends string = string> extends Omit<
@@ -280,7 +281,12 @@ export function SelectField<T extends string = string>({
           />
         )}
         <span className={cn('min-w-0 flex-1 truncate', selected ? 'text-primary' : 'text-muted')}>
-          {selected?.label ?? placeholder}
+          {selected?.shortLabel ?
+            <>
+              <span className="sm:hidden">{selected.shortLabel}</span>
+              <span className="max-sm:hidden">{selected.label}</span>
+            </>
+          : (selected?.label ?? placeholder)}
         </span>
         <ChevronIcon
           size={20}

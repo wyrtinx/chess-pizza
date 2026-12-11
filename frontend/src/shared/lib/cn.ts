@@ -64,6 +64,7 @@ const twMerge = extendTailwindMerge({
         'empty-state-sm',
         'empty-state-md',
         'header-row',
+        'menu-sort',
         (value: string) => value.startsWith('control-'),
       ],
       shadow: [
