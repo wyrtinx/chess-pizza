@@ -233,6 +233,7 @@
   --spacing-empty-state-sm: var(--size-empty-state-sm);
   --spacing-empty-state-md: var(--size-empty-state-md);
   --spacing-header-row: var(--size-header-row);
+  --spacing-menu-sort: var(--size-menu-sort);
   --translate-panel-hidden: calc(100% + var(--space-16));
   --container-content: var(--layout-content-max);
 
@@ -379,4 +380,8 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+@utility grid-cols-products {
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--size-product-card-min), 100%), 1fr));
 }

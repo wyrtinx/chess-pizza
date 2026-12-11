@@ -180,6 +180,8 @@
   --size-empty-state-sm: 320px;
   --size-empty-state-md: 560px;
   --size-header-row: 32px;
+  --size-product-card-min: 258px;
+  --size-menu-sort: 260px;
 
   /* Layout: Mobile */
   --layout-page-gutter: 16px;
