@@ -104,7 +104,7 @@ export function OrderSummary({
           <div className="flex flex-col gap-12">
             <Divider />
             {totals ?
-              <>
+              <dl className="flex flex-col gap-12">
                 <SummaryRow
                   label={t('checkout.summary.subtotal')}
                   value={price(totals.itemsSubtotal)}
@@ -128,7 +128,7 @@ export function OrderSummary({
                   value={price(totals.total)}
                   className="pt-8"
                 />
-              </>
+              </dl>
             : <Skeleton
                 shape="rect"
                 height="6rem"
@@ -164,7 +164,7 @@ export function OrderSummary({
           href="/terms"
           size="sm"
           label={t('checkout.summary.termsLink')}
-          className="inline text-body-2xs"
+          className="inline text-body-2xs underline"
         />
       </p>
     </section>

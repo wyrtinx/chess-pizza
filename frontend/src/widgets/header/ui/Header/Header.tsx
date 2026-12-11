@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState, type ComponentProps } from 'react';
 
 import { useCartCount, useCartPanel } from '@/features/cart';
 import { BagIcon, MenuIcon } from '@/shared/assets/icons';
-import { useT } from '@/shared/i18n';
-import { cn } from '@/shared/lib';
+import { useLocale, useT } from '@/shared/i18n';
+import { cn, pluralForm } from '@/shared/lib';
 import { Button, Logo, NavLink } from '@/shared/ui';
 
 import { MobileMenu } from '../MobileMenu/MobileMenu';
@@ -14,6 +14,7 @@ const TABLET_UP = '(min-width: 40rem)';
 
 export function Header({ className, ...props }: HeaderProps) {
   const t = useT();
+  const { locale } = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const cartCount = useCartCount();
   const showCart = useCartPanel((state) => state.show);
@@ -64,7 +65,11 @@ export function Header({ className, ...props }: HeaderProps) {
             icon={BagIcon}
             label={t('header.cart')}
             count={cartCount > 0 ? cartCount : undefined}
-            aria-label={cartCount > 0 ? t('header.cartCount', { count: cartCount }) : undefined}
+            aria-label={
+              cartCount > 0 ?
+                t(`header.cartCount.${pluralForm(locale, cartCount)}`, { count: cartCount })
+              : undefined
+            }
             aria-haspopup="dialog"
             onClick={showCart}
           />

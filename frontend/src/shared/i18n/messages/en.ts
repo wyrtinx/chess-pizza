@@ -21,7 +21,12 @@ export const en = {
     nav: 'Main',
     menu: 'Menu',
     cart: 'Cart',
-    cartCount: 'Cart, items: {count}',
+    cartCount: {
+      one: 'Cart: {count} item',
+      few: 'Cart: {count} items',
+      many: 'Cart: {count} items',
+      other: 'Cart: {count} items',
+    },
     openMenu: 'Open menu',
   },
   footer: {

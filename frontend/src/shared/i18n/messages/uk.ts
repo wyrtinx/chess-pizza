@@ -23,7 +23,12 @@ export const uk: Messages = {
     nav: 'Основна',
     menu: 'Меню',
     cart: 'Кошик',
-    cartCount: 'Кошик, товарів: {count}',
+    cartCount: {
+      one: 'Кошик: {count} товар',
+      few: 'Кошик: {count} товари',
+      many: 'Кошик: {count} товарів',
+      other: 'Кошик: {count} товару',
+    },
     openMenu: 'Відкрити меню',
   },
   footer: {

@@ -37,7 +37,7 @@ export function ChoiceChip({
       type={type}
       aria-pressed={selected}
       className={cn(
-        'inline-flex shrink-0 items-center gap-4 rounded-md border px-16 py-8 text-label-s whitespace-nowrap outline-none focus-visible:shadow-focus-ring disabled:cursor-not-allowed disabled:opacity-45',
+        'touch-target inline-flex shrink-0 items-center gap-4 rounded-md border px-16 py-8 text-label-s whitespace-nowrap outline-none focus-visible:shadow-focus-ring disabled:cursor-not-allowed disabled:opacity-45',
         state.chip,
         className,
       )}

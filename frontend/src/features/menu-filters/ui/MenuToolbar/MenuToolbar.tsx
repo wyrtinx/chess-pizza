@@ -45,7 +45,7 @@ export function MenuToolbar({ filters, className, ...props }: MenuToolbarProps) 
           onClear={filters.clearSearch}
           placeholder={t('menu.search')}
           aria-label={t('menu.search')}
-          className="basis-full sm:flex-1 sm:basis-auto"
+          className="basis-full sm:min-w-0 sm:flex-1 sm:basis-0"
         />
         <Button
           variant={vegetarian ? 'sage' : 'outline'}
@@ -61,7 +61,7 @@ export function MenuToolbar({ filters, className, ...props }: MenuToolbarProps) 
           options={sortOptions}
           value={sort}
           onChange={filters.setSort}
-          className="min-w-0 flex-1 sm:w-menu-sort sm:flex-none"
+          className="min-w-0 flex-1 sm:w-menu-sort sm:flex-initial"
         />
       </div>
       <Segmented

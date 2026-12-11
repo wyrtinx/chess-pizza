@@ -20,7 +20,7 @@ export function RootLayout() {
       <main
         id="main"
         tabIndex={-1}
-        className="mx-auto flex w-full max-w-content flex-1 flex-col px-gutter py-section outline-none"
+        className="mx-auto flex w-full max-w-content flex-1 flex-col px-gutter pt-24 pb-section outline-none sm:pt-section"
       >
         <Outlet />
       </main>
