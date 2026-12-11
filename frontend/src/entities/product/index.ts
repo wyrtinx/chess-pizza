@@ -1,5 +1,7 @@
 export {
+  productQuery,
   productsQuery,
+  useProduct,
   useProducts,
   type Product,
   type ProductCategory,

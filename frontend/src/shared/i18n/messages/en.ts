@@ -46,6 +46,23 @@ export const en = {
       spicy: 'Spicy',
     },
   },
+  productOptions: {
+    size: 'size',
+    sizeCm: '{value}\u00a0cm',
+    dough: 'crust',
+    doughs: {
+      traditional: 'traditional',
+      thin: 'thin',
+    },
+    toppings: 'toppings',
+  },
+  productDetail: {
+    addToCart: 'Add to cart',
+    addToCartTotal: 'Add to cart · {total}',
+    added: 'Added to cart: {name}',
+    quantityLimit: 'No more than 99 of one item',
+    linesLimit: 'The cart holds up to 30 items',
+  },
   menu: {
     title: 'Menu',
     count: {
