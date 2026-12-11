@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ComponentProps } from 'react';
 
+import { useCartCount, useCartPanel } from '@/features/cart';
 import { BagIcon, MenuIcon } from '@/shared/assets/icons';
 import { useT } from '@/shared/i18n';
 import { cn } from '@/shared/lib';
@@ -14,6 +15,8 @@ const TABLET_UP = '(min-width: 40rem)';
 export function Header({ className, ...props }: HeaderProps) {
   const t = useT();
   const [menuOpen, setMenuOpen] = useState(false);
+  const cartCount = useCartCount();
+  const showCart = useCartPanel((state) => state.show);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   useEffect(() => {
@@ -60,6 +63,10 @@ export function Header({ className, ...props }: HeaderProps) {
             size="sm"
             icon={BagIcon}
             label={t('header.cart')}
+            count={cartCount > 0 ? cartCount : undefined}
+            aria-label={cartCount > 0 ? t('header.cartCount', { count: cartCount }) : undefined}
+            aria-haspopup="dialog"
+            onClick={showCart}
           />
           <Button
             variant="ghost"

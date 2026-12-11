@@ -23,6 +23,7 @@ export const uk: Messages = {
     nav: 'Основна',
     menu: 'Меню',
     cart: 'Кошик',
+    cartCount: 'Кошик, товарів: {count}',
     openMenu: 'Відкрити меню',
   },
   footer: {
@@ -64,6 +65,26 @@ export const uk: Messages = {
     added: 'Додано в кошик: {name}',
     quantityLimit: 'Не більше 99 шт. однієї позиції',
     linesLimit: 'У кошику може бути до 30 позицій',
+  },
+  cart: {
+    title: 'Кошик',
+    empty: {
+      title: 'Поки порожньо',
+      description: 'Піч чекає. Почніть з Маргарити.',
+      action: 'До меню',
+    },
+    remove: 'Видалити: {name}',
+    unavailable: 'Товар недоступний',
+    unavailableHint: 'Його більше немає в меню, у замовлення не піде',
+    upsell: {
+      title: 'До безкоштовної доставки трохи',
+      text: 'Додайте ще {amount} — і ми привеземо безкоштовно',
+    },
+    subtotal: 'Страви',
+    delivery: 'Доставка',
+    freeDelivery: 'безкоштовно',
+    total: 'Разом',
+    checkout: 'Оформити',
   },
   menu: {
     title: 'Меню',

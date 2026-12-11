@@ -36,8 +36,8 @@ export function DetailContent({ product, pizza, titleId, onClose }: DetailConten
   const handleAdd = () => {
     const result = addToCart({ productId: product.id, ...selection, quantity });
     if (result === 'added') {
-      toast.show({ tone: 'success', message: t('productDetail.added', { name }) });
       onClose();
+      toast.show({ tone: 'success', message: t('productDetail.added', { name }) });
       return;
     }
     toast.show({

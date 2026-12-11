@@ -236,6 +236,7 @@
   --spacing-menu-sort: var(--size-menu-sort);
   --spacing-product-detail: var(--size-product-detail);
   --spacing-product-detail-info: var(--size-product-detail-info);
+  --spacing-cart-thumb: var(--size-cart-thumb);
   --translate-panel-hidden: calc(100% + var(--space-16));
   --container-content: var(--layout-content-max);
 
