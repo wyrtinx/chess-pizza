@@ -5,6 +5,7 @@ import {
   IsIn,
   IsInt,
   IsNotEmpty,
+  IsOptional,
   IsString,
   Matches,
   Max,
@@ -35,14 +36,16 @@ const toBoolean = (params: TransformFnParams): unknown => {
   return raw;
 };
 
-const emptyToUndefined = (params: TransformFnParams): unknown => {
-  const raw = rawValue(params);
-  return raw === '' ? undefined : raw;
-};
+const emptyToUndefined = (params: TransformFnParams): unknown =>
+  rawValue(params) === '' ? undefined : params.value;
+
+// Without SMTP_HOST mail is off: the storefront never sends any, only account sign-up does.
+const isMailEnabled = (env: Env): boolean => env.SMTP_HOST !== undefined;
 
 // Credentials are optional for Mailpit, but Gmail in production needs them.
 const isSmtpAuthRequired = (env: Env): boolean =>
-  env.NODE_ENV === 'production' || env.SMTP_USER !== undefined || env.SMTP_PASS !== undefined;
+  isMailEnabled(env) &&
+  (env.NODE_ENV === 'production' || env.SMTP_USER !== undefined || env.SMTP_PASS !== undefined);
 
 // Auth cookies must never travel over plain HTTP in production.
 const TrueInProduction = (): PropertyDecorator =>
@@ -103,14 +106,24 @@ export class Env {
   @Matches(/^(https?:\/\/[^\s/]+)?\/\S*$/)
   PUBLIC_FILES_URL: string;
 
+  @Transform(emptyToUndefined)
+  @IsOptional()
   @IsString()
   @IsNotEmpty()
-  SMTP_HOST: string;
+  WEB_DIST_DIR?: string;
 
+  @Transform(emptyToUndefined)
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  SMTP_HOST?: string;
+
+  @Transform(emptyToUndefined)
+  @ValidateIf(isMailEnabled)
   @IsInt()
   @Min(1)
   @Max(65535)
-  SMTP_PORT: number;
+  SMTP_PORT?: number;
 
   @Transform(toBoolean)
   @IsBoolean()
@@ -128,8 +141,10 @@ export class Env {
   @IsNotEmpty()
   SMTP_PASS?: string;
 
+  @Transform(emptyToUndefined)
+  @ValidateIf(isMailEnabled)
   @Matches(MAIL_FROM_PATTERN)
-  MAIL_FROM: string;
+  MAIL_FROM?: string;
 
   @IsString()
   @MinLength(32)

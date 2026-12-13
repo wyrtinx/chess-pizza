@@ -863,17 +863,17 @@
           "card": {
             "type": "string",
             "description": "Для картки в меню: 4:3, 540×405.",
-            "example": "http://localhost:3000/files/products/margherita/card.webp"
+            "example": "/files/products/margherita/card.webp"
           },
           "detail": {
             "type": "string",
             "description": "Для картки товару (модалки): 4:5, 760×950.",
-            "example": "http://localhost:3000/files/products/margherita/detail.webp"
+            "example": "/files/products/margherita/detail.webp"
           },
           "thumb": {
             "type": "string",
             "description": "Мініатюра для кошика: 1:1, 124×124.",
-            "example": "http://localhost:3000/files/products/margherita/thumb.webp"
+            "example": "/files/products/margherita/thumb.webp"
           }
         },
         "required": [

@@ -12,12 +12,15 @@ import {
 
 export type MailTransporter = Transporter<SMTPTransport.SentMessageInfo, SMTPTransport.Options>;
 
-export function createMailTransporter(config: ConfigService<Env, true>): MailTransporter {
+export function createMailTransporter(config: ConfigService<Env, true>): MailTransporter | null {
+  const host = config.get('SMTP_HOST', { infer: true });
+  if (host === undefined) return null;
+
   const user = config.get('SMTP_USER', { infer: true });
   const pass = config.get('SMTP_PASS', { infer: true });
 
   return createTransport({
-    host: config.get('SMTP_HOST', { infer: true }),
+    host,
     port: config.get('SMTP_PORT', { infer: true }),
     secure: config.get('SMTP_SECURE', { infer: true }),
     auth: user !== undefined && pass !== undefined ? { user, pass } : undefined,

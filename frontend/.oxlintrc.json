@@ -1,0 +1,149 @@
+{
+  "$schema": "../node_modules/oxlint/configuration_schema.json",
+  "extends": ["../.oxlintrc.json"],
+  "plugins": ["react", "jsx-a11y"],
+  "env": { "browser": true },
+  "ignorePatterns": ["src/shared/api/schema.d.ts"],
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/only-export-components": ["error", { "allowConstantExport": true }],
+    "jsx-a11y/label-has-associated-control": ["error", { "controlComponents": ["Radio"] }],
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "import/no-cycle": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "regex": "^@/(pages|widgets|features|entities)/[^/]+/",
+            "message": "Import a slice through its public API: @/<layer>/<slice>."
+          },
+          {
+            "regex": "^@/shared/(ui|lib|api|i18n|config|assets/icons)/",
+            "message": "Import a shared segment through its index: @/shared/<segment>."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["**/*.stories.tsx", ".storybook/**"],
+      "rules": { "react/only-export-components": "off" }
+    },
+    {
+      "files": ["src/pages/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/(pages|widgets|features|entities)/[^/]+/",
+                "message": "Import a slice through its public API: @/<layer>/<slice>."
+              },
+              {
+                "regex": "^@/shared/(ui|lib|api|i18n|config|assets/icons)/",
+                "message": "Import a shared segment through its index: @/shared/<segment>."
+              },
+              {
+                "regex": "^@/(app|pages)(/|$)",
+                "message": "Pages import only lower layers (widgets, features, entities, shared); slices of one layer do not import each other."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/widgets/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/(pages|widgets|features|entities)/[^/]+/",
+                "message": "Import a slice through its public API: @/<layer>/<slice>."
+              },
+              {
+                "regex": "^@/shared/(ui|lib|api|i18n|config|assets/icons)/",
+                "message": "Import a shared segment through its index: @/shared/<segment>."
+              },
+              {
+                "regex": "^@/(app|pages|widgets)(/|$)",
+                "message": "Widgets import only lower layers (features, entities, shared); slices of one layer do not import each other."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/(pages|widgets|features|entities)/[^/]+/",
+                "message": "Import a slice through its public API: @/<layer>/<slice>."
+              },
+              {
+                "regex": "^@/shared/(ui|lib|api|i18n|config|assets/icons)/",
+                "message": "Import a shared segment through its index: @/shared/<segment>."
+              },
+              {
+                "regex": "^@/(app|pages|widgets|features)(/|$)",
+                "message": "Features import only lower layers (entities, shared); slices of one layer do not import each other."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/entities/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/(pages|widgets|features|entities)/[^/]+/",
+                "message": "Import a slice through its public API: @/<layer>/<slice>."
+              },
+              {
+                "regex": "^@/shared/(ui|lib|api|i18n|config|assets/icons)/",
+                "message": "Import a shared segment through its index: @/shared/<segment>."
+              },
+              {
+                "regex": "^@/(app|pages|widgets|features|entities)(/|$)",
+                "message": "Entities import only shared; slices of one layer do not import each other."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/shared/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/(app|pages|widgets|features|entities|shared)(/|$)",
+                "message": "Inside shared use relative imports; shared never imports upper layers."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

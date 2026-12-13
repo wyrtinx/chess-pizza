@@ -1,0 +1,1 @@
+export const PIZZERIA_PHONE = '+380440001122';

@@ -1,0 +1,111 @@
+import { useMemo } from 'react';
+
+import { ProductCard, useProducts, type Product } from '@/entities/product';
+import { applyMenuFilters, MenuToolbar, useMenuFilters } from '@/features/menu-filters';
+import { RefreshIcon } from '@/shared/assets/icons';
+import { useLocale, useT } from '@/shared/i18n';
+import { pluralForm } from '@/shared/lib';
+import { Alert, Button, EmptyState } from '@/shared/ui';
+import { ProductDetail, useProductParam } from '@/widgets/product-detail';
+
+const SKELETON_COUNT = 8;
+
+export function MenuPage() {
+  const t = useT();
+  const { locale } = useLocale();
+  const products = useProducts();
+  const menu = useMenuFilters();
+  const productParam = useProductParam();
+
+  const visible = useMemo(
+    () => (products.data ? applyMenuFilters(products.data, menu.filters) : []),
+    [products.data, menu.filters],
+  );
+
+  const openProduct = (product: Product) => productParam.open(product.id);
+
+  const count = t(`menu.count.${pluralForm(locale, visible.length)}`, { count: visible.length });
+
+  return (
+    <>
+      <title>{t('common.pageTitle', { page: t('menu.title') })}</title>
+      <div className="flex flex-wrap items-baseline gap-x-12 sm:gap-x-16">
+        <h1 className="font-heading text-h1 text-primary">{t('menu.title')}</h1>
+        {products.isSuccess && (
+          <output className="text-label-meta text-muted">
+            {menu.isFiltered ? count : `${count} · ${t('menu.allAvailable')}`}
+          </output>
+        )}
+      </div>
+      <MenuToolbar
+        filters={menu}
+        className="mt-16 sm:mt-20"
+      />
+      <div className="mt-20 sm:mt-24">
+        {products.isPending && (
+          <ul
+            aria-busy
+            aria-label={t('common.loading')}
+            className="grid grid-cols-products gap-grid"
+          >
+            {Array.from({ length: SKELETON_COUNT }, (_, index) => (
+              <li
+                key={index}
+                className="flex"
+              >
+                <ProductCard
+                  loading
+                  className="flex-1"
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+        {products.isError && (
+          <Alert
+            tone="danger"
+            text={t('common.loadFailed')}
+            action={{ label: t('common.retry'), onClick: () => void products.refetch() }}
+          />
+        )}
+        {products.isSuccess && visible.length === 0 && (
+          <EmptyState
+            size="md"
+            title={t('menu.empty.title')}
+            description={t('menu.empty.description')}
+            action={
+              menu.isFiltered && (
+                <Button
+                  variant="secondary"
+                  icon={RefreshIcon}
+                  label={t('menu.empty.reset')}
+                  onClick={menu.reset}
+                />
+              )
+            }
+          />
+        )}
+        {visible.length > 0 && (
+          <ul className="grid grid-cols-products gap-grid">
+            {visible.map((product) => (
+              <li
+                key={product.id}
+                className="flex"
+              >
+                <ProductCard
+                  product={product}
+                  onOpen={openProduct}
+                  className="flex-1"
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <ProductDetail
+        productId={productParam.productId}
+        onClose={productParam.close}
+      />
+    </>
+  );
+}
