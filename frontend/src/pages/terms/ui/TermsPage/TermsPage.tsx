@@ -1,18 +1,18 @@
 import { useMeta } from '@/entities/meta';
 import { useLocale, useT } from '@/shared/i18n';
-import { formatPrice } from '@/shared/lib';
+import { formatPrice, usePageTitle } from '@/shared/lib';
 import { Alert, Link, Skeleton } from '@/shared/ui';
 
 import { TermsClause } from '../TermsClause/TermsClause';
 
 export function TermsPage() {
   const t = useT();
+  usePageTitle(t('common.pageTitle', { page: t('terms.title') }));
   const { locale } = useLocale();
   const meta = useMeta();
 
   return (
     <article className="mx-auto flex w-full max-w-article flex-col gap-24">
-      <title>{t('common.pageTitle', { page: t('terms.title') })}</title>
       <Link
         href="/"
         label={t('terms.backHome')}
