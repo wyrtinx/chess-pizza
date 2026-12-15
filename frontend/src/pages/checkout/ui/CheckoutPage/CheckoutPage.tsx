@@ -4,6 +4,7 @@ import { useCartStore, useCartSummary, type CartItem } from '@/features/cart';
 import { CheckoutForm, type CreatedOrder, type OrderItemInput } from '@/features/checkout-form';
 import { ArrowRightIcon } from '@/shared/assets/icons';
 import { useT } from '@/shared/i18n';
+import { usePageTitle } from '@/shared/lib';
 import { Alert, Button, EmptyState, Link, useToast } from '@/shared/ui';
 
 function toOrderItem({ productId, size, dough, toppingCodes, quantity }: CartItem): OrderItemInput {
@@ -18,6 +19,7 @@ function toOrderItem({ productId, size, dough, toppingCodes, quantity }: CartIte
 
 export function CheckoutPage() {
   const t = useT();
+  usePageTitle(t('common.pageTitle', { page: t('checkout.title') }));
   const navigate = useNavigate();
   const toast = useToast();
   const clearCart = useCartStore((state) => state.clear);
@@ -35,7 +37,6 @@ export function CheckoutPage() {
 
   return (
     <>
-      <title>{t('common.pageTitle', { page: t('checkout.title') })}</title>
       <Link
         href="/menu"
         size="sm"

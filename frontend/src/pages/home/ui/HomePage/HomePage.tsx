@@ -2,7 +2,7 @@ import { useMeta } from '@/entities/meta';
 import { ProductCard, useProducts, type Product } from '@/entities/product';
 import { ArrowRightIcon } from '@/shared/assets/icons';
 import { useLocale, useLocalize, useT } from '@/shared/i18n';
-import { formatPrice } from '@/shared/lib';
+import { formatPrice, usePageTitle } from '@/shared/lib';
 import { Alert, Button, Link, ProductImage, Skeleton, Stat, StepCard } from '@/shared/ui';
 import { ProductDetail, useProductParam } from '@/widgets/product-detail';
 
@@ -13,6 +13,7 @@ const statsClasses = 'mt-24 flex flex-wrap gap-x-24 gap-y-16 lg:mt-40 lg:gap-x-3
 
 export function HomePage() {
   const t = useT();
+  usePageTitle(t('common.siteName'));
   const { locale } = useLocale();
   const meta = useMeta();
   const products = useProducts();
@@ -26,7 +27,6 @@ export function HomePage() {
 
   return (
     <>
-      <title>{t('common.siteName')}</title>
       <div className="flex flex-col gap-section">
         <section className="grid gap-24 sm:grid-cols-2 sm:items-center sm:gap-32 lg:gap-48">
           <div className="flex flex-col">

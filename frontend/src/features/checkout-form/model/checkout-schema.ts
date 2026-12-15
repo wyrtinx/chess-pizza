@@ -2,6 +2,9 @@ import { z } from 'zod';
 
 import { normalizePhone } from '@/shared/lib';
 
+// Zod probes eval() for its JIT, which our Content-Security-Policy blocks and reports
+z.config({ jitless: true });
+
 const HOUSE_NUMBER = /\d/;
 
 export const checkoutSchema = z

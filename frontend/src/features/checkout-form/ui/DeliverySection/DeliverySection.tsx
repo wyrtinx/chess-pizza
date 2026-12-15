@@ -65,7 +65,7 @@ export function DeliverySection() {
           <TextField
             label={t('checkout.delivery.address')}
             placeholder={t('checkout.delivery.addressPlaceholder')}
-            autoComplete="street-address"
+            autoComplete="address-line1"
             error={errors.address && t('checkout.errors.address')}
             {...register('address')}
           />

@@ -4,7 +4,7 @@ import { ProductCard, useProducts, type Product } from '@/entities/product';
 import { applyMenuFilters, MenuToolbar, useMenuFilters } from '@/features/menu-filters';
 import { RefreshIcon } from '@/shared/assets/icons';
 import { useLocale, useT } from '@/shared/i18n';
-import { pluralForm } from '@/shared/lib';
+import { pluralForm, usePageTitle } from '@/shared/lib';
 import { Alert, Button, EmptyState } from '@/shared/ui';
 import { ProductDetail, useProductParam } from '@/widgets/product-detail';
 
@@ -12,6 +12,7 @@ const SKELETON_COUNT = 8;
 
 export function MenuPage() {
   const t = useT();
+  usePageTitle(t('common.pageTitle', { page: t('menu.title') }));
   const { locale } = useLocale();
   const products = useProducts();
   const menu = useMenuFilters();
@@ -28,7 +29,6 @@ export function MenuPage() {
 
   return (
     <>
-      <title>{t('common.pageTitle', { page: t('menu.title') })}</title>
       <div className="flex flex-wrap items-baseline gap-x-12 sm:gap-x-16">
         <h1 className="font-heading text-h1 text-primary">{t('menu.title')}</h1>
         {products.isSuccess && (
